@@ -81,6 +81,15 @@ h3{font-size:16px;margin:0 0 8px}
 /* roadmap */
 .book-head{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
 .book-head .hz{font-size:20px}
+details.book>summary.book-head{list-style:none;cursor:pointer;align-items:center;border-radius:14px;padding:6px 4px}
+details.book>summary.book-head::-webkit-details-marker{display:none}
+details.book>summary.book-head:hover h2{color:var(--accent)}
+.book-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.book-toggle:before{content:"Mở ra";}
+.book-toggle:after{content:"▾";font-size:12px}
+details.book[open] .book-toggle:before{content:"Thu gọn"}
+details.book[open] .book-toggle:after{content:"▴"}
+details.book:not([open])>summary.book-head{background:var(--surface);box-shadow:0 1px 0 rgba(31,31,47,.06);padding:16px 18px}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .lesson{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;text-align:left;color:inherit}
 button.lesson:hover{border-color:var(--accent)}
@@ -312,6 +321,7 @@ h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.055em;marg
 <script src="./speaking-guide.js"></script>
 <script src="./lesson-references.js"></script>
 <script src="./lesson-texts.js"></script>
+<script src="./writing-practice.js"></script>
 <script src="./vocab-data.js"></script>
 <script>
 
@@ -349,6 +359,7 @@ try { window.speechSynthesis && window.speechSynthesis.getVoices(); } catch (e) 
 /* ---------- lessons ---------- */
 const BOOK_A = [1,2,3,4,5,6,7,8,9,10];
 const BOOK_B = [11,12,13,14,15,16,17,18,19,20];
+const BOOK_ALL = BOOK_A.concat(BOOK_B);
 const LESSON_INFO = {
   1: { title:'我们来中国学习了', summary:[
     'Nắm được từ vựng và thông tin cần thiết khi làm thủ tục nhập học, xin học bổng tại Trung Quốc.',
@@ -399,6 +410,56 @@ const LESSON_INFO = {
     'Nắm được cách trao đổi về mối quan hệ giữa khí hậu, môi trường và đời sống.',
     'Biết trình bày tầm quan trọng cùng những hành động cụ thể để bảo vệ môi trường.',
     'Hiểu sự khác biệt về khí hậu và đời sống xã hội giữa miền Bắc và miền Nam Trung Quốc.'
+  ]},
+  11: { title:"活到老学到老", summary:[
+    "Nghe hiểu và trao đổi được về các chủ đề giáo dục suốt đời, dạy học trực tuyến, học qua mạng.",
+    "Biết trình bày bằng lời nói hoặc bài viết ý nghĩa của việc học suốt đời và học qua mạng.",
+    "Hiểu thêm quan niệm của người Trung Quốc về giáo dục."
+  ]},
+  12: { title:"幸福的家庭", summary:[
+    "Nghe hiểu và trao đổi được về chủ đề gia đình hạnh phúc.",
+    "Biết kể lại câu chuyện về cuộc sống gia đình hạnh phúc bằng lời nói hoặc bài viết.",
+    "Hiểu những nét đặc trưng trong văn hóa tình thân của người Trung Quốc."
+  ]},
+  13: { title:"美好的日子", summary:[
+    "Nghe hiểu và trao đổi được về các chủ đề liên quan đến cuộc sống ngày lễ tết.",
+    "Biết trình bày bằng lời nói hoặc bài viết đặc điểm của ngày lễ và các hoạt động trong ngày lễ.",
+    "Hiểu ý nghĩa văn hóa phía sau các ngày lễ truyền thống và lý do người Trung Quốc rất coi trọng chúng."
+  ]},
+  14: { title:"合适才买", summary:[
+    "Nghe hiểu và trao đổi được thông tin về giảm giá, so sánh hàng hóa khi mua sắm trực tiếp.",
+    "Biết trình bày mong muốn mua hàng bằng lời nói hoặc bài viết.",
+    "Hiểu quan niệm tiêu dùng của người Trung Quốc."
+  ]},
+  15: { title:"我去应聘了", summary:[
+    "Nghe hiểu và trao đổi được thông tin về ứng tuyển, phỏng vấn, thực tập.",
+    "Biết kể lại trải nghiệm tìm việc bằng lời nói hoặc bài viết.",
+    "Hiểu tình hình và ý nghĩa của việc thực tập đối với sinh viên đại học Trung Quốc."
+  ]},
+  16: { title:"计划赶不上变化", summary:[
+    "Nghe hiểu và trao đổi được về kế hoạch và những thay đổi trong cuộc sống, công việc.",
+    "Biết trình bày kế hoạch, cách sắp xếp và cách điều chỉnh của bản thân bằng lời nói hoặc bài viết.",
+    "Hiểu các quan điểm khác nhau về việc lập kế hoạch và cách ứng phó với thay đổi."
+  ]},
+  17: { title:"运动让我更健康", summary:[
+    "Nghe hiểu và trao đổi được về các cách tập luyện, thói quen rèn luyện sức khỏe.",
+    "Biết kể lại trải nghiệm tập luyện và môn thể thao yêu thích của bản thân bằng lời nói hoặc bài viết.",
+    "Hiểu sự phát triển và ảnh hưởng của môn bóng bàn ở Trung Quốc."
+  ]},
+  18: { title:"科技改变生活", summary:[
+    "Nghe hiểu và trao đổi được về ứng dụng công nghệ mới và việc tiến bộ khoa học kỹ thuật thay đổi cuộc sống.",
+    "Biết trình bày bằng lời nói hoặc bài viết cách quay video ngắn và quan điểm của mình về video ngắn.",
+    "Hiểu các hình thái kinh tế mới ở Trung Quốc như xe đạp công cộng, video ngắn, kinh tế dịch vụ tận nhà."
+  ]},
+  19: { title:"他们都很棒", summary:[
+    "Nghe hiểu và trao đổi được về các chủ đề văn học, nghệ thuật.",
+    "Biết giới thiệu một tác phẩm hoặc một loại hình nghệ thuật bằng lời nói hoặc bài viết.",
+    "Hiểu về Kinh kịch – tinh hoa văn hóa truyền thống của Trung Quốc."
+  ]},
+  20: { title:"看不完也读不完", summary:[
+    "Nghe hiểu và trao đổi được về chủ đề đọc sách và du lịch.",
+    "Biết trình bày đặc sắc của một điểm du lịch bằng lời nói hoặc bài viết.",
+    "Hiểu cách đi du lịch ở Trung Quốc và trải nghiệm văn hóa Trung Quốc."
   ]}
 };
 const LESSON_WORD_ORDER = {
@@ -411,7 +472,17 @@ const LESSON_WORD_ORDER = {
   7: ['任务','计划','市场','调查','客户','想法','真正','实际','谈','看法','管理','生意','基础','积累','社会','困难','缺点','打扰','既然','笔'],
   8: ['紧张','加班','项目','效率','下降','暂停','之后','放松','主意','外出','游玩','大自然','风景','美景','景点','市区','首都','相比','实际上','因此','值得','失去','不管','与','部','手段','降'],
   9: ['感情','感受','对方','共同','理解','支持','耐心','责任','浪漫','巧克力','祝','幸福','幸运','美好','感动','阳光','精彩','经营','深','实在','顺便','尽管','尤其','从来','从此','此','间'],
-  10: ['温度','气温','摄氏度','差别','寒假','厚','受不了','小伙子','公里','广州','环保','绿色','垃圾','分类','资源','节约','浪费','使用','使','开展','举办','景色','普通话','误会','较','亲爱']
+  10: ['温度','气温','摄氏度','差别','寒假','厚','受不了','小伙子','公里','广州','环保','绿色','垃圾','分类','资源','节约','浪费','使用','使','开展','举办','景色','普通话','误会','较','亲爱'],
+  11: ["老年", "散步", "丰富", "羡慕", "即使", "活", "继续", "网友", "无聊", "太极拳", "数字", "点名", "教授", "线上", "线下", "视频", "记录", "资料", "自学", "口语", "科技", "获取", "礼貌", "打招呼", "家长", "成功", "分数", "目的", "养成", "留", "做法", "棒", "一生", "快速", "优秀", "律师", "仍", "准时", "网页", "弹", "钢琴", "重新", "孔子"],
+  12: ["毛衣", "样子", "适合", "售货员", "质量", "强", "年底", "全", "打折", "值", "估计", "期", "听力", "烦", "脱", "挂", "脾气", "伤心", "批评", "道歉", "老家", "自", "父母", "父子", "母子", "无论", "条件", "允许", "另外", "卫生", "母亲", "待", "将", "闻", "味道", "冷静", "鼻子", "父亲", "城", "鲜", "暖", "勇敢", "商量"],
+  13: ["熊", "老虎", "喊", "级", "树林", "景区", "区", "美", "节假日", "千万", "开玩笑", "东北虎", "北京野生动物园", "月饼", "葡萄", "香", "街道", "剧院", "演出", "赶", "巧", "中秋节", "加拿大", "之中", "铁路", "人员", "反向", "团圆", "左右", "大约", "烤", "西红柿", "出现", "作为", "传统", "有着", "意义", "到来", "美食", "年夜饭", "回忆", "童年", "记忆", "已", "中年", "仍然", "兄弟", "元宵节", "端午节", "除夕", "春晚"],
+  14: ["茶叶", "究竟", "分为", "抱歉", "暂时", "满", "两", "超过", "盒子", "装", "各位", "顾客", "本", "假日", "低价", "促销", "广播", "减", "广告", "首先", "牌子", "降价", "样式", "价钱", "商业", "商品", "种类", "盲盒", "缺", "许多", "表示", "加上", "态度", "友好", "使得", "者", "仔细", "对于", "不光", "外套", "袜子"],
+  15: ["期中", "医药", "应聘", "招聘", "实习", "考虑", "单位", "毕业生", "经历", "消息", "报名", "填写", "笔试", "面试", "答", "由", "部门", "负责人", "不论", "肯定", "短信", "激动", "扔", "理发", "镜子", "自我", "能够", "运用", "工厂", "规定", "课堂", "完全", "例如", "不如", "细节", "答案", "职业"],
+  16: ["本来", "只好", "赶上", "旅行", "推迟", "取消", "可惜", "确实", "等到", "早晨", "忽然", "增加", "调整", "错误", "并且", "例子", "关键", "详细", "时间表", "把握", "相反", "部分", "轻松", "标准", "严格", "取得", "说不定", "灵活", "一切", "却", "不得不", "约", "不便", "失望", "也许", "逛", "有趣", "观看", "部", "无法", "接受"],
+  17: ["路过", "趟", "健身房", "健身", "体重", "会员", "饼干", "酸奶", "果汁", "教练", "动作", "科学", "受伤", "操场", "其中", "之", "火", "好处", "设备", "全身", "准确", "仅仅", "表扬", "进步", "鼓励", "帅", "乒乓球", "队", "项", "赢得", "叫作", "梦", "不断", "队员", "训练", "球队", "球迷", "梦想", "大赛", "赢", "连"],
+  18: ["猜", "共享单车", "出口", "推", "对", "二维码", "注册", "费用", "说明", "办事", "差点儿", "拍", "各个", "小组", "讨论", "演", "厨师", "各地", "著名", "小吃", "互联网", "点赞", "AI眼镜", "3D打印机", "上门", "到底", "仅", "多样", "推出", "预约", "取", "原因", "然而", "不必", "亲戚", "按", "提出", "大大", "现有"],
+  19: ["话剧", "排", "艺术", "内心", "自信", "少年", "歌手", "歌声", "度假", "演员", "演唱", "留下", "青年", "观众", "功课", "转发", "入口", "国家大剧院", "京剧", "梅兰芳", "入", "指", "功夫", "获奖", "奖", "期待", "鼓掌", "邀请", "庆祝", "点头", "作品", "作者", "世纪", "读者", "作家", "版", "文章", "全部", "整理", "文字", "图片", "报考", "文学", "马可·波罗", "意大利", "马可·波罗游记", "东方旅行日记"],
+  20: ["堵车", "乘", "难道", "无", "动车", "车速", "列", "晚餐", "夜", "大巴", "杭州", "西湖", "苏州", "苏州园林", "安检", "登机", "小说", "航班", "值机", "旅客", "牌", "靠", "窗户", "转机", "老舍", "唐诗", "泼水节", "西双版纳", "从中", "总结", "道路", "特点", "所有", "意见", "细", "烦恼", "百分之", "节省", "当", "红包", "卷", "里", "要是", "少数", "民族", "导游", "解释", "泼", "流利", "唐装"]
 };
 const lessonWords = b => {
   const words = b === 'khac' ? VOCAB.filter(w => w.bai == null) : VOCAB.filter(w => w.bai === +b);
@@ -593,7 +664,169 @@ const GRAMMAR = [
   { id:'g10-zaici', bai:10, key:'再次', title:'再次 (lại lần nữa)', formula:'再次 + V',
     explain:'Mang tính văn viết và trang trọng. 再 thường chỉ việc sẽ lặp lại trong tương lai; 再次 dùng được cả cho việc đã xảy ra.',
     ex:[['再次感谢大家。','Một lần nữa xin cảm ơn mọi người.'],['他再次迟到了。','Anh ấy lại đi muộn lần nữa.']],
-    qs:[['___感谢大家。',['再次','从来','任何','至少'],0],['他昨天___迟到了。',['再次','再明天','从此不','有的是'],0],['Khác biệt nào đúng?',['再次 dùng được cho việc đã xảy ra','再 chỉ dùng cho quá khứ','再次 chỉ dùng trong khẩu ngữ','Hai từ không bao giờ thay thế nhau'],0]] }
+    qs:[['___感谢大家。',['再次','从来','任何','至少'],0],['他昨天___迟到了。',['再次','再明天','从此不','有的是'],0],['Khác biệt nào đúng?',['再次 dùng được cho việc đã xảy ra','再 chỉ dùng cho quá khứ','再次 chỉ dùng trong khẩu ngữ','Hai từ không bao giờ thay thế nhau'],0]] },
+
+  /* ---------- Quyển 下 · Bài 11–20 ---------- */
+  { id:"g11-1", bai:11, key:"即使……，也……", title:"Cho dù… cũng…", formula:"即使 + giả định，(chủ ngữ) + 也 + kết quả",
+    explain:"Vế 即使 nêu một giả định bất lợi hoặc cực đoan; vế sau khẳng định kết quả không đổi. 也 đứng sau chủ ngữ của vế sau.",
+    ex:[["即使明天下大雨，我们也会按时出发。", "Cho dù ngày mai mưa to, chúng tôi vẫn xuất phát đúng giờ."], ["即使大家都说很难，我也要试一试。", "Cho dù mọi người đều nói khó, tôi vẫn muốn thử."]],
+    qs:[["___年龄大了，他也坚持去老年班学习。", ["即使", "因为", "于是", "不是"], 0], ["即使明天下大雨，我们___会按时出发。", ["也", "就", "才", "而"], 0], ["Câu nào đúng?", ["即使很累，我也要做完。", "即使很累，我就要做完。", "即使很累，所以我做完。", "很累即使，我也要做完。"], 0]] },
+  { id:"g11-2", bai:11, key:"就是……，也……", title:"Dù là… cũng… (khẩu ngữ)", formula:"就是 + giả định，(chủ ngữ) + 也 + kết quả",
+    explain:"Giống 即使……也…… nhưng mang tính khẩu ngữ hơn. 就是 ở đây là liên từ, không phải “chính là”.",
+    ex:[["锻炼身体很重要，就是再忙，也要坚持运动。", "Rèn luyện sức khỏe rất quan trọng, dù bận mấy cũng phải kiên trì tập."], ["我就是今晚不睡觉，也要把材料改完。", "Dù tối nay không ngủ, tôi cũng phải sửa xong tài liệu."]],
+    qs:[["我___不在教室，也可以学习中文。", ["就是", "就是说", "而是", "于是"], 0], ["就是再忙，我___要坚持运动。", ["也", "才", "就", "还是说"], 0], ["就是……也…… gần nghĩa với mẫu nào?", ["即使……也……", "不是……而是……", "因为……所以……", "一边……一边……"], 0]] },
+  { id:"g11-3", bai:11, key:"不是……，而是……", title:"Không phải… mà là…", formula:"不是 + A，而是 + B",
+    explain:"Phủ định A, khẳng định B, nhấn mạnh sự khác biệt giữa hai vế. Hai vế thường cùng chủ ngữ và cùng kiểu cấu trúc.",
+    ex:[["我不是想喝茶，而是想喝水。", "Tôi không phải muốn uống trà, mà là muốn uống nước."], ["教育的目的不是让孩子考高分，而是帮助孩子养成好习惯。", "Mục đích của giáo dục không phải là để trẻ thi điểm cao, mà là giúp trẻ hình thành thói quen tốt."]],
+    qs:[["我不是想喝茶，___想喝水。", ["而是", "就是", "于是", "也是"], 0], ["他___直接回家，而是先去超市。", ["不是", "没是", "不要", "别"], 0], ["不是……而是…… nhấn mạnh điều gì?", ["Phủ định A, khẳng định B", "Cả A và B đều đúng", "Nếu A thì B", "Dù A vẫn B"], 0]] },
+  { id:"g11-4", bai:11, key:"就是说", title:"Nghĩa là / tức là", formula:"Nội dung A，就是说，+ giải thích A",
+    explain:"Dùng để nói lại nội dung phía trước theo cách khác, rõ hơn hoặc cụ thể hơn.",
+    ex:[["别着急写，就是说，想好后再写。", "Đừng vội viết, nghĩa là nghĩ kỹ rồi hãy viết."], ["工资根据完成情况来发，就是说，完成得越多，工资越高。", "Lương trả theo mức hoàn thành, tức là làm được càng nhiều thì lương càng cao."]],
+    qs:[["学习是一生的事情，___，要活到老学到老。", ["就是说", "就是了", "不是", "即使"], 0], ["“就是说” dùng để làm gì?", ["Giải thích lại nội dung trước", "Nêu giả định", "Nêu nguyên nhân", "Phủ định vế trước"], 0], ["他点了点头，___，他同意了。", ["就是说", "即使", "而是", "于是说"], 0]] },
+  { id:"g12-1", bai:12, key:"不怎么", title:"Không… lắm / ít khi", formula:"不怎么 + V / Adj",
+    explain:"Biểu thị mức độ thấp hoặc tần suất thấp, tương đương 不太、不很、不常. Nhẹ nhàng hơn phủ định trực tiếp bằng 不.",
+    ex:[["他总是在图书馆看书，不怎么出去玩。", "Anh ấy luôn đọc sách ở thư viện, ít khi ra ngoài chơi."], ["我不怎么喜欢吃米饭。", "Tôi không thích ăn cơm lắm."]],
+    qs:[["样子不错，就是颜色___适合她。", ["不怎么", "不怎样的", "没怎么样", "怎么不"], 0], ["他总在图书馆看书，___出去玩。", ["不怎么", "无论", "不得不", "不是不"], 0], ["不怎么 gần nghĩa với từ nào?", ["不太 / 不常", "一定", "非常", "从来"], 0]] },
+  { id:"g12-2", bai:12, key:"不是不 / 不能不 / 不得不", title:"Phủ định kép", formula:"不是不 + V　｜　不能不 + V　｜　不得不 + V",
+    explain:"Hai lần phủ định tạo thành ý khẳng định với ngữ khí mạnh hơn. 不能不 = nhất định phải; 不得不 = buộc phải (không muốn nhưng phải); 不是不 = không phải là không.",
+    ex:[["你是班长，不能不来啊！", "Bạn là lớp trưởng, không thể không đến!"], ["由于天气不好，爸爸不得不改变计划。", "Do thời tiết xấu, bố đành phải thay đổi kế hoạch."]],
+    qs:[["他也___知道自己错了。", ["不是不", "不怎么", "无论", "为了"], 0], ["飞机不能起飞，他___改变计划。", ["不得不", "不是不", "不怎么", "不能"], 0], ["Phủ định kép mang ý nghĩa gì?", ["Khẳng định, ngữ khí mạnh hơn", "Phủ định mạnh hơn", "Nghi vấn", "Giả định"], 0]] },
+  { id:"g12-3", bai:12, key:"无论……，都/也……", title:"Bất kể… đều…", formula:"无论 + từ nghi vấn / A还是B，chủ ngữ + 都 / 也 + V",
+    explain:"Trong bất kỳ điều kiện nào kết quả cũng không đổi. Vế 无论 phải có từ nghi vấn hoặc cấu trúc lựa chọn; 都/也 đứng sau chủ ngữ của vế sau.",
+    ex:[["无论你遇到什么困难，我都会在你身边。", "Dù bạn gặp khó khăn gì, tôi cũng sẽ ở bên bạn."], ["无论平时工作有多忙，他每个周末都会给父母打电话。", "Bất kể ngày thường bận đến đâu, cuối tuần nào anh ấy cũng gọi điện cho bố mẹ."]],
+    qs:[["___你遇到什么困难，我都会在你身边。", ["无论", "即使", "为了", "虽然"], 0], ["无论工作多忙，他___会给父母打电话。", ["都", "就", "才", "而"], 0], ["Câu nào đúng?", ["无论天气怎么样，我都去。", "无论天气很好，我都去。", "无论下雨，我就去。", "无论天气好，我才去。"], 0]] },
+  { id:"g12-4", bai:12, key:"为了……而……", title:"Vì… mà…", formula:"为了 + mục đích + 而 + hành động",
+    explain:"为了 nêu mục đích, 而 dẫn ra hành động để đạt mục đích đó. Mang tính văn viết hơn chỉ dùng 为了.",
+    ex:[["我们都在为了生活幸福而努力工作着。", "Chúng ta đều đang nỗ lực làm việc vì cuộc sống hạnh phúc."], ["他们为了保护环境而拒绝使用纸杯。", "Họ từ chối dùng cốc giấy để bảo vệ môi trường."]],
+    qs:[["他们为了保护环境___拒绝使用纸杯。", ["而", "就", "才", "都"], 0], ["___节约时间，她常常不好好吃饭。", ["为了", "因为说", "无论", "不怎么"], 0], ["Trong mẫu 为了……而……, phần sau 而 là gì?", ["Hành động để đạt mục đích", "Mục đích", "Nguyên nhân", "Kết quả ngoài ý muốn"], 0]] },
+  { id:"g13-1", bai:13, key:"怎么都/也+不/没……", title:"Thế nào cũng không…", formula:"怎么 + 都 / 也 + 不 / 没 + V",
+    explain:"Dù cố gắng mọi cách cũng không đạt kết quả; cũng dùng để diễn tả sự bất ngờ (怎么也没想到).",
+    ex:[["她在包里找了半天，怎么都没找到。", "Cô ấy tìm trong túi mãi mà thế nào cũng không thấy."], ["我怎么也没想到这么大！", "Tôi không ngờ nó lớn đến vậy!"]],
+    qs:[["她找了半天，怎么都___找到。", ["没", "了", "过", "就"], 0], ["我知道动物园很大，可___没想到这么大！", ["怎么也", "无论", "作为", "左右"], 0], ["Mẫu 怎么都/也+不/没 diễn tả gì?", ["Cố mọi cách vẫn không được", "Hỏi cách làm", "Đưa ra giả định", "Chỉ số lượng"], 0]] },
+  { id:"g13-2", bai:13, key:"一+量词+比+一+量词", title:"Mỗi… một hơn", formula:"一 + lượng từ + 比 + 一 + lượng từ + Adj",
+    explain:"So sánh nhiều sự vật hoặc nhiều thời điểm, nhấn mạnh mức độ tăng dần: 一天比一天热 (ngày càng nóng), 一个比一个漂亮 (cái nào cũng đẹp hơn cái nào).",
+    ex:[["夏天快到了，天气一天比一天热。", "Mùa hè sắp đến, trời mỗi ngày một nóng hơn."], ["这家店的杯子一个比一个漂亮。", "Cốc ở cửa hàng này cái nào cũng đẹp."]],
+    qs:[["这几年中秋节一年___一年热闹。", ["比", "和", "跟", "被"], 0], ["天气一天比一天___。", ["热", "很热", "热了", "太热"], 0], ["Câu nào đúng?", ["这些杯子一个比一个漂亮。", "这些杯子一个比一个很漂亮。", "这些杯子一比个一个漂亮。", "这些杯子比一个漂亮。"], 0]] },
+  { id:"g13-3", bai:13, key:"大约 / 左右", title:"Khoảng chừng", formula:"大约 + thời gian　｜　thời gian + 左右",
+    explain:"Cả hai biểu thị số ước lượng. 大约 đứng trước từ chỉ thời gian/số lượng, 左右 đứng sau.",
+    ex:[["我中午十二点左右到你们学校。", "Khoảng 12 giờ trưa tôi đến trường các bạn."], ["我晚上大约十点半才到家。", "Khoảng 10 rưỡi tối tôi mới về đến nhà."]],
+    qs:[["早上五点___他们就坐上了高铁。", ["左右", "大约", "之中", "作为"], 0], ["___七点他们就到了。", ["大约", "左右", "仍然", "千万"], 0], ["Vị trí đúng của 左右 là ở đâu?", ["Sau từ chỉ thời gian", "Trước từ chỉ thời gian", "Đầu câu", "Sau động từ"], 0]] },
+  { id:"g13-4", bai:13, key:"作为", title:"Với tư cách là", formula:"作为 + danh từ (thân phận / tính chất)，…",
+    explain:"作为 nêu thân phận của người hoặc tính chất của sự vật, phải đi kèm danh từ phía sau, thường đứng đầu câu.",
+    ex:[["作为好朋友，我们一直互相帮助。", "Là bạn tốt, chúng tôi luôn giúp đỡ nhau."], ["作为新产品，这个手机价格也不高。", "Là sản phẩm mới, chiếc điện thoại này giá cũng không cao."]],
+    qs:[["___一年里最重要的传统节日，春节有着特别的意义。", ["作为", "为了", "因为", "大约"], 0], ["___学生，我们应该认真学习。", ["作为", "左右", "怎么也", "一比一"], 0], ["作为 có thể đứng một mình làm thành phần câu không?", ["Không, phải đi kèm danh từ phía sau", "Có, luôn đứng một mình", "Chỉ đứng cuối câu", "Chỉ đi với động từ"], 0]] },
+  { id:"g14-1", bai:14, key:"究竟", title:"Rốt cuộc", formula:"究竟 + câu hỏi",
+    explain:"Dùng trong câu hỏi để truy hỏi đến cùng. Câu có 究竟 không dùng 吗 ở cuối, mà dùng từ nghi vấn hoặc A还是B (có thể thêm 呢).",
+    ex:[["他究竟去哪里了呢？", "Rốt cuộc anh ấy đi đâu rồi?"], ["究竟是对还是错？我也不清楚。", "Rốt cuộc là đúng hay sai? Tôi cũng không rõ."]],
+    qs:[["茶叶这么多，___买哪种好呢？", ["究竟", "首先", "加上", "对于"], 0], ["Câu nào đúng?", ["你究竟去不去？", "你究竟去吗？", "究竟你去了。", "你去究竟吗？"], 0], ["究竟 dùng trong loại câu nào?", ["Câu hỏi truy vấn", "Câu cầu khiến", "Câu cảm thán", "Câu kể quá khứ"], 0]] },
+  { id:"g14-2", bai:14, key:"首先……，然后/其次……", title:"Trước hết… sau đó / tiếp theo…", formula:"首先 + việc 1，然后 / 其次 + việc 2",
+    explain:"Nêu trình tự các bước hoặc thứ tự quan trọng. 然后 nhấn mạnh trình tự thời gian; 其次 nhấn mạnh thứ tự chính – phụ.",
+    ex:[["遇到问题，首先想想原因，然后再想办法解决。", "Gặp vấn đề, trước hết nghĩ nguyên nhân, sau đó mới tìm cách giải quyết."], ["请大家首先读一遍课文，然后完成练习。", "Mọi người trước hết đọc bài khóa một lượt, sau đó làm bài tập."]],
+    qs:[["___看样子喜不喜欢，然后再看质量。", ["首先", "究竟", "加上", "不光"], 0], ["首先读一遍课文，___完成练习。", ["然后", "首先", "对于", "加上"], 0], ["其次 có nghĩa là gì?", ["Tiếp theo, thứ hai", "Rốt cuộc", "Đối với", "Không chỉ"], 0]] },
+  { id:"g14-3", bai:14, key:"加上", title:"Thêm vào đó", formula:"Lý do 1，加上 + lý do 2，(所以 / 使得) + kết quả",
+    explain:"加上 bổ sung thêm một lý do hoặc yếu tố, vế sau thường nêu kết quả do các yếu tố đó tạo nên.",
+    ex:[["他很聪明，加上一直非常努力，所以考上了理想的大学。", "Cậu ấy thông minh, thêm vào đó luôn chăm chỉ, nên đã đỗ trường đại học mơ ước."], ["交通很方便，加上房租便宜，很多年轻人在这里租房子。", "Giao thông thuận tiện, cộng thêm tiền thuê rẻ, nhiều người trẻ thuê nhà ở đây."]],
+    qs:[["东西适合年轻人，___店员态度友好，小店生意越来越好。", ["加上", "首先", "究竟", "对于"], 0], ["他很聪明，加上很努力，___考上了好大学。", ["所以", "但是", "究竟", "对于"], 0], ["Phần sau 加上 thường là gì?", ["Một lý do bổ sung", "Một câu hỏi", "Một mệnh lệnh", "Một giả định"], 0]] },
+  { id:"g14-4", bai:14, key:"对于", title:"Đối với", formula:"对于 + đối tượng，chủ ngữ + V…",
+    explain:"对于 dẫn ra đối tượng mà hành động hoặc thái độ hướng tới; cụm 对于 thường đứng đầu câu hoặc sau chủ ngữ.",
+    ex:[["对于他的做法，大家都很支持。", "Đối với cách làm của anh ấy, mọi người đều ủng hộ."], ["对于这个建议，我们一定好好研究。", "Đối với đề xuất này, chúng tôi nhất định sẽ nghiên cứu kỹ."]],
+    qs:[["___想买的东西，她不光看质量，还看价格。", ["对于", "加上", "首先", "究竟"], 0], ["___你们的建议，我们一定好好研究。", ["对于", "然后", "其次", "加上"], 0], ["对于 là loại từ gì?", ["Giới từ", "Phó từ", "Liên từ", "Động từ"], 0]] },
+  { id:"g15-1", bai:15, key:"再也不/没……", title:"Không bao giờ… nữa", formula:"再也不 + V　｜　再也没(有) + V (+过)",
+    explain:"再也不 nói về tương lai (sẽ không bao giờ nữa); 再也没 nói về khoảng thời gian từ một mốc trong quá khứ đến nay (từ đó không còn nữa).",
+    ex:[["对不起，我以后再也不迟到了。", "Xin lỗi, sau này tôi sẽ không bao giờ đến muộn nữa."], ["我出国以后就再也没给他打过电话。", "Từ khi ra nước ngoài tôi không gọi cho anh ấy lần nào nữa."]],
+    qs:[["对不起，我以后再也___迟到了。", ["不", "没", "别", "无"], 0], ["毕业以后，我们就再也___见过面。", ["没", "不", "别", "还"], 0], ["Khi nói “từ đó đến nay không còn…”, dùng mẫu nào?", ["再也没 + V + 过", "再也不 + V + 了", "再次 + V", "又 + V"], 0]] },
+  { id:"g15-2", bai:15, key:"由", title:"Do (ai làm)", formula:"(是) 由 + người thực hiện + (来) + V",
+    explain:"由 dẫn ra người hoặc đơn vị chịu trách nhiệm thực hiện hành động; thường dùng trong cấu trúc 是……的 hoặc với 来/负责.",
+    ex:[["这次活动是由他们公司来安排的。", "Hoạt động lần này do công ty họ sắp xếp."], ["这个问题究竟由谁来负责解决？", "Rốt cuộc vấn đề này do ai phụ trách giải quyết?"]],
+    qs:[["那天是___部门负责人来面试的。", ["由", "对于", "作为", "把"], 0], ["这次活动是由他们公司来安排___。", ["的", "了", "过", "着"], 0], ["由 trong bài này dẫn ra gì?", ["Người thực hiện hành động", "Nơi chốn", "Thời gian", "Nguyên nhân"], 0]] },
+  { id:"g15-3", bai:15, key:"把 + O + VV / V一V / V了V", title:"Câu chữ 把 với động từ lặp lại", formula:"Chủ ngữ + 把 + tân ngữ + VV / V一V / V了V",
+    explain:"Động từ lặp lại sau 把 + tân ngữ biểu thị hành động ngắn, nhẹ nhàng. V了V dùng cho việc đã làm; VV / V一V dùng cho việc sắp làm hoặc lời đề nghị.",
+    ex:[["他去理发店把头发理了理。", "Anh ấy ra tiệm cắt tóc sửa sang lại mái tóc."], ["你先把作业检查检查，然后再交给老师。", "Bạn kiểm tra lại bài tập một chút rồi hãy nộp cho thầy."]],
+    qs:[["上课前，我把今天要学的内容看___看。", ["了", "过", "着", "得"], 0], ["你先把作业___，然后再交给老师。", ["检查检查", "检查了", "检查过", "检查得"], 0], ["Câu nào đúng?", ["他把房间打扫了打扫。", "他把房间打扫打了扫。", "他打扫把房间了打扫。", "他把打扫房间了。"], 0]] },
+  { id:"g15-4", bai:15, key:"A不如B（+形容词）", title:"A không bằng B", formula:"A + 不如 + B (+ Adj)",
+    explain:"A kém hơn B (về một mặt nào đó nếu có tính từ). Tính từ sau 不如 thường mang nghĩa tích cực (好、方便、漂亮…).",
+    ex:[["这家店不如那家店环境好。", "Môi trường quán này không bằng quán kia."], ["我觉得坐公交不如坐地铁方便。", "Tôi thấy đi xe buýt không tiện bằng đi tàu điện ngầm."]],
+    qs:[["在课本上学___自己做一遍。", ["不如", "没如", "不比", "不像是"], 0], ["这家店___那家店环境好。", ["不如", "比不", "没比", "如不"], 0], ["“A不如B好” nghĩa là gì?", ["A không tốt bằng B", "A tốt hơn B", "A và B tốt như nhau", "A tốt, B không tốt"], 0]] },
+  { id:"g16-1", bai:16, key:"把 + O + V + 了", title:"Câu chữ 把 (xử lý, có kết quả)", formula:"Chủ ngữ + 把 + tân ngữ + V + 了",
+    explain:"Tân ngữ sau 把 phải là sự vật xác định; động từ phía sau không đứng trơ trọi mà có thành phần khác đi kèm, ở đây là 了 biểu thị kết quả đã hoàn thành.",
+    ex:[["我已经把机票和酒店取消了。", "Tôi đã hủy vé máy bay và khách sạn rồi."], ["你把灯关了吧，我想睡觉了。", "Bạn tắt đèn đi, tôi muốn ngủ rồi."]],
+    qs:[["我已经___机票取消了。", ["把", "被", "对", "给"], 0], ["你别忘了把衣服洗___。", ["了", "过", "着", "得"], 0], ["Câu nào đúng?", ["他把作业做完了。", "他把作业做。", "他把一本作业做了。", "他做把作业了。"], 0]] },
+  { id:"g16-2", bai:16, key:"……，并且……", title:"Và / hơn nữa", formula:"A，并且 + B",
+    explain:"并且 nối hai hành động hoặc tình huống, vế sau bổ sung, tiến thêm một bước so với vế trước. Mang tính trang trọng hơn 而且 một chút.",
+    ex:[["他按时完成了任务，并且做得很好。", "Anh ấy hoàn thành nhiệm vụ đúng hạn, hơn nữa làm rất tốt."], ["生活水平提高了，并且生活方式也变了。", "Mức sống được nâng cao, hơn nữa lối sống cũng đã thay đổi."]],
+    qs:[["他按时完成了任务，___做得很好。", ["并且", "却", "说不定", "于是"], 0], ["Câu nào dùng 并且 đúng?", ["我们讨论了这个问题，并且做出了决定。", "并且我们讨论了这个问题。", "我们并且讨论了。", "讨论并且了问题。"], 0], ["并且 biểu thị quan hệ gì?", ["Tăng tiến, bổ sung", "Chuyển ý", "Giả định", "Nguyên nhân"], 0]] },
+  { id:"g16-3", bai:16, key:"说不定", title:"Không chừng / biết đâu", formula:"说不定 + khả năng có thể xảy ra",
+    explain:"Biểu thị suy đoán một khả năng; người nói không chắc chắn nhưng thấy có thể xảy ra.",
+    ex:[["今天这么阴，说不定会下雨。", "Hôm nay âm u thế này, không chừng sẽ mưa."], ["你再试一次，说不定就成功了。", "Bạn thử lại lần nữa, biết đâu lại thành công."]],
+    qs:[["今天这么阴，___会下雨。", ["说不定", "却", "并且", "不得不"], 0], ["你再试一次，说不定就___了。", ["成功", "成功过", "成功着", "成功得"], 0], ["说不定 diễn tả điều gì?", ["Suy đoán khả năng", "Khẳng định chắc chắn", "Phủ định", "Mệnh lệnh"], 0]] },
+  { id:"g16-4", bai:16, key:"却", title:"Nhưng lại / thế mà", formula:"A，(chủ ngữ) + 却 + V / Adj",
+    explain:"却 biểu thị kết quả trái với mong đợi. Khác 但是 (liên từ, đứng đầu vế), 却 là phó từ nên phải đứng sau chủ ngữ.",
+    ex:[["他通过了面试，却一点儿也不激动。", "Anh ấy qua phỏng vấn, thế mà chẳng hề phấn khích."], ["她长得很像姐姐，性格却完全不同。", "Cô ấy rất giống chị, nhưng tính cách lại hoàn toàn khác."]],
+    qs:[["你准备好了一切，___突然出现了新情况。", ["却", "并且", "说不定", "于是"], 0], ["Câu nào đúng?", ["她长得像姐姐，性格却不同。", "她长得像姐姐，却性格不同。", "却她长得像姐姐。", "她却长得像，性格不同却。"], 0], ["却 là loại từ gì?", ["Phó từ", "Liên từ", "Giới từ", "Trợ từ"], 0]] },
+  { id:"g17-1", bai:17, key:"你×你的吧", title:"Bạn cứ làm việc của bạn đi", formula:"你 / 您 / 你们 + V + 你 / 您 / 你们 + 的吧",
+    explain:"Mỗi người làm việc của mình, không cần làm cùng; thường dùng để từ chối lời mời hoặc sự giúp đỡ một cách lịch sự.",
+    ex:[["你忙你的吧，我自己就能完成。", "Bạn cứ bận việc của bạn đi, tôi tự làm được."], ["你们玩你们的吧，我今天想在家休息。", "Các bạn cứ đi chơi đi, hôm nay tôi muốn ở nhà nghỉ."]],
+    qs:[["您走___的吧，我还要去健身房。", ["您", "我", "他", "咱"], 0], ["你忙你___吧，我自己能完成。", ["的", "了", "地", "得"], 0], ["Mẫu 你×你的吧 thường dùng để làm gì?", ["Từ chối lịch sự", "Ra lệnh", "Đặt câu hỏi", "Khen ngợi"], 0]] },
+  { id:"g17-2", bai:17, key:"一A一B", title:"Một… một…", formula:"一 + A + 一 + B",
+    explain:"A và B là từ đơn âm tiết, thường đối xứng hoặc trái nghĩa (一来一回, 一问一答, 一字一句), diễn tả hai phương diện của một sự việc.",
+    ex:[["一来一回得半个小时。", "Đi và về mất nửa tiếng."], ["她一字一句说得很清楚。", "Cô ấy nói rõ từng chữ từng câu."]],
+    qs:[["离家最近的健身房，一来一___得半个小时。", ["回", "去", "走", "到"], 0], ["记者和运动员一问一___。", ["答", "说", "讲", "回"], 0], ["Trong 一A一B, A và B là gì?", ["Từ một chữ", "Cụm từ dài", "Câu hoàn chỉnh", "Số đếm"], 0]] },
+  { id:"g17-3", bai:17, key:"表扬/批评 + O1 + V + O2", title:"Câu kiêm ngữ khen / phê bình", formula:"Chủ ngữ + 表扬 / 批评 + người + V + tân ngữ",
+    explain:"Người sau 表扬/批评 vừa là tân ngữ của 表扬/批评, vừa là chủ thể của hành động phía sau. Phần sau nêu việc được khen hoặc bị phê bình.",
+    ex:[["老师表扬白家月坚持每天学习中文。", "Thầy khen Bạch Gia Nguyệt kiên trì học tiếng Trung mỗi ngày."], ["经理批评他没有按时完成工作。", "Giám đốc phê bình anh ấy không hoàn thành công việc đúng hạn."]],
+    qs:[["教练___他取得了很大的进步。", ["表扬", "鼓励说", "批评地", "表扬了说"], 0], ["经理批评他没有按时完成___。", ["工作", "工作地", "得工作", "工作了吗"], 0], ["Câu nào đúng?", ["老师表扬他作业写得好。", "老师表扬作业他写得好。", "他老师表扬写得好作业。", "老师他表扬写作业好。"], 0]] },
+  { id:"g17-4", bai:17, key:"连……也/都……，……更……", title:"Ngay cả… cũng…, … càng…", formula:"连 + ví dụ cực đoan + 也 / 都 + V，… + 更 + …",
+    explain:"Vế đầu dùng 连……也/都 nêu một trường hợp cực đoan; vế sau dùng 更 suy ra trường hợp khác còn rõ hơn.",
+    ex:[["我有时候连老师说的话也听不懂，听广播就更难了。", "Có lúc tôi còn không hiểu lời thầy nói, nghe đài lại càng khó."], ["他连脸都没来得及洗，更没有时间准备早饭了。", "Anh ấy còn không kịp rửa mặt, càng không có thời gian làm bữa sáng."]],
+    qs:[["___一些老人都坚持打球，年轻人更是这样。", ["连", "把", "被", "对"], 0], ["他连脸都没洗，___没时间吃早饭了。", ["更", "也", "就", "还是"], 0], ["Sau 连 thường phối hợp với từ nào?", ["也 / 都", "就 / 才", "再 / 又", "而 / 并"], 0]] },
+  { id:"g18-1", bai:18, key:"一+大/小+量词", title:"Số từ + tính từ + lượng từ", formula:"一 + 大 / 小 + lượng từ (+ N)",
+    explain:"Phóng đại một cách chủ quan lượng nhiều hay ít: 一大碗 (một bát to), 一小段 (một đoạn ngắn). Dùng nhiều trong khẩu ngữ.",
+    ex:[["中午饿极了，吃了一大碗面条儿。", "Trưa đói quá, ăn hẳn một bát mì to."], ["快到出口时又推了一小段。", "Gần đến lối ra lại dắt xe một đoạn ngắn."]],
+    qs:[["里边还有___包巧克力。", ["一大", "大一", "一很大", "大大"], 0], ["快到出口时又推了___段。", ["一小", "小一", "很小", "一个小的"], 0], ["Cấu trúc 一大碗 mang sắc thái gì?", ["Phóng đại, nhấn mạnh nhiều", "Khiêm tốn", "Phủ định", "Nghi vấn"], 0]] },
+  { id:"g18-2", bai:18, key:"让/叫 + 施事 + V + 其他成分", title:"Câu bị động với 让 / 叫", formula:"Đối tượng + 让 / 叫 + người thực hiện + V + thành phần khác",
+    explain:"Giống câu 被 nhưng mang tính khẩu ngữ. Sau 让/叫 bắt buộc phải có người thực hiện; động từ không đứng một mình mà có 了, bổ ngữ hoặc 给 đi kèm.",
+    ex:[["门叫小明给关上了。", "Cửa bị Tiểu Minh đóng lại rồi."], ["不好意思，月饼都让我吃了。", "Xin lỗi, bánh trung thu bị tôi ăn hết rồi."]],
+    qs:[["这个视频___我同学放到了互联网上。", ["让", "把", "对", "给了"], 0], ["Câu nào đúng?", ["月饼让我吃了。", "月饼让吃了。", "月饼让我吃。", "让月饼我吃了。"], 0], ["Sau 让/叫 trong câu bị động bắt buộc có gì?", ["Người thực hiện hành động", "Thời gian", "Địa điểm", "Số lượng"], 0]] },
+  { id:"g18-3", bai:18, key:"到底", title:"Rốt cuộc (khẩu ngữ)", formula:"到底 + câu hỏi",
+    explain:"Giống 究竟, dùng trong câu hỏi để truy hỏi đến cùng, mang tính khẩu ngữ hơn. Không dùng với 吗.",
+    ex:[["你们到底还来不来？", "Rốt cuộc các bạn có đến nữa không?"], ["你到底是怎么想的？", "Rốt cuộc bạn nghĩ thế nào?"]],
+    qs:[["科技___对世界产生了怎样的影响？", ["到底", "然而", "仅", "大大"], 0], ["Câu nào đúng?", ["你到底去不去？", "你到底去吗？", "到底你去了。", "你去到底。"], 0], ["到底 gần nghĩa với từ nào?", ["究竟", "然而", "不必", "差点儿"], 0]] },
+  { id:"g18-4", bai:18, key:"……，然而……", title:"Tuy nhiên", formula:"A，然而 + B",
+    explain:"然而 đứng đầu vế sau, biểu thị chuyển ý; mang tính văn viết hơn 但是/可是.",
+    ex:[["她需要经常出差，然而又很担心猫的安全。", "Cô ấy thường phải đi công tác, tuy nhiên lại rất lo cho con mèo."], ["春天应该是花开的季节，然而现在花都没开。", "Mùa xuân lẽ ra là mùa hoa nở, tuy nhiên bây giờ hoa vẫn chưa nở."]],
+    qs:[["毕业旅行越来越流行，___学生可能会遇到各种问题。", ["然而", "到底", "仅", "所以"], 0], ["然而 đứng ở vị trí nào?", ["Đầu phân câu sau", "Cuối câu", "Sau động từ", "Trước danh từ"], 0], ["然而 có sắc thái gì so với 但是?", ["Văn viết hơn", "Khẩu ngữ hơn", "Hoàn toàn khác nghĩa", "Chỉ dùng trong câu hỏi"], 0]] },
+  { id:"g19-1", bai:19, key:"不是……，就是……", title:"Không phải… thì là…", formula:"不是 + A，就是 + B",
+    explain:"Một trong hai khả năng chắc chắn đúng. Khác 不是……而是…… (phủ định A, khẳng định B).",
+    ex:[["周末小文不是在家看书，就是出去看演出。", "Cuối tuần Tiểu Văn không ở nhà đọc sách thì cũng đi xem biểu diễn."], ["他最近不是出差，就是加班。", "Dạo này anh ấy không đi công tác thì cũng tăng ca."]],
+    qs:[["有时候不是忘词，___忘记做动作。", ["就是", "而是", "还是", "但是"], 0], ["Khác biệt đúng giữa 不是…就是… và 不是…而是… là gì?", ["不是…就是… chọn một trong hai; 不是…而是… phủ định A khẳng định B", "Hai mẫu giống hệt nhau", "不是…就是… chỉ dùng cho quá khứ", "不是…而是… diễn tả giả định"], 0], ["他最近很忙，___出差，就是加班。", ["不是", "没是", "不但", "即使"], 0]] },
+  { id:"g19-2", bai:19, key:"动词+一×是一×", title:"Được chút nào hay chút ấy", formula:"V + 一 + lượng từ + 是 + 一 + lượng từ",
+    explain:"Biểu thị trong điều kiện có hạn, cố làm được bao nhiêu hay bấy nhiêu: 能懂一点儿是一点儿, 看一页是一页.",
+    ex:[["能懂一点儿是一点儿。", "Hiểu được chút nào hay chút ấy."], ["看一页是一页，最后一定能看完。", "Đọc được trang nào hay trang ấy, cuối cùng nhất định đọc xong."]],
+    qs:[["你能多吃一点儿___一点儿。", ["是", "就", "也", "才"], 0], ["这本书很厚，看一页是一___，最后一定能看完。", ["页", "本", "次", "天"], 0], ["Mẫu V+一×是一× nhấn mạnh điều gì?", ["Cố làm được bao nhiêu hay bấy nhiêu", "Làm rất nhanh", "Không muốn làm", "Làm lại nhiều lần"], 0]] },
+  { id:"g19-3", bai:19, key:"把 + O + V + 动量补语", title:"Câu chữ 把 với bổ ngữ động lượng", formula:"Chủ ngữ + 把 + tân ngữ + V (+了) + số từ + 遍 / 次…",
+    explain:"Bổ ngữ động lượng (一遍, 几次, 好几次…) đứng sau động từ, nhấn mạnh số lần hành động tác động lên tân ngữ.",
+    ex:[["他把这个动作做了好几次，最后终于做对了。", "Anh ấy làm động tác này mấy lần, cuối cùng cũng làm đúng."], ["白家月又把这本书看了几遍。", "Bạch Gia Nguyệt lại đọc cuốn sách này mấy lượt."]],
+    qs:[["他们提前把故事了解了一___。", ["遍", "本", "个", "张"], 0], ["Câu nào đúng?", ["他把这个动作做了好几次。", "他把好几次这个动作做了。", "他做把这个动作好几次。", "他把这个动作好几次做了。"], 0], ["Bổ ngữ động lượng có cấu trúc thế nào?", ["Số từ + động lượng từ", "Tính từ + 得", "Động từ + 完", "Số từ + danh từ"], 0]] },
+  { id:"g19-4", bai:19, key:"把 + O + V + 时量补语", title:"Câu chữ 把 với bổ ngữ thời lượng", formula:"Chủ ngữ + 把 + tân ngữ + V (+了) + khoảng thời gian",
+    explain:"Khoảng thời gian (两天, 十分钟, 一小时…) đứng sau động từ, nhấn mạnh hành động tác động lên tân ngữ kéo dài bao lâu.",
+    ex:[["王老师把这个问题又讲了十分钟。", "Thầy Vương lại giảng vấn đề này thêm mười phút."], ["陈天中把这个动作又练了一小时。", "Trần Thiên Trung lại luyện động tác này thêm một tiếng."]],
+    qs:[["到家后又把这本书看了___。", ["两天", "两遍天", "天两", "两个天"], 0], ["王老师把这个问题又讲___十分钟。", ["了", "过", "着", "得"], 0], ["Trong 把这本书看了两天, 两天 là thành phần gì?", ["Bổ ngữ thời lượng", "Tân ngữ", "Định ngữ", "Chủ ngữ"], 0]] },
+  { id:"g20-1", bai:20, key:"难道", title:"Lẽ nào / chẳng lẽ", formula:"难道 + … + 吗？",
+    explain:"Dùng trong câu phản vấn để nhấn mạnh: dạng khẳng định mang nghĩa phủ định, dạng phủ định mang nghĩa khẳng định. Cũng dùng để suy đoán.",
+    ex:[["难道我们不应该保护环境吗？", "Lẽ nào chúng ta không nên bảo vệ môi trường sao? (= nên bảo vệ)"], ["车快开了他还没到，难道他不去了？", "Tàu sắp chạy mà anh ấy chưa đến, chẳng lẽ anh ấy không đi nữa?"]],
+    qs:[["___你买的是无座票吗？", ["难道", "到底", "究竟", "要是"], 0], ["“难道我们不应该保护环境吗？” mang nghĩa gì?", ["Chúng ta nên bảo vệ môi trường", "Chúng ta không nên bảo vệ môi trường", "Hỏi ý kiến thật", "Không chắc chắn"], 0], ["Cuối câu 难道 thường có từ nào?", ["吗", "呢吧", "了吧", "的"], 0]] },
+  { id:"g20-2", bai:20, key:"谁/什么/怎么/哪里/为什么 (反问)", title:"Câu phản vấn với đại từ nghi vấn", formula:"谁 / 什么 / 怎么 / 哪里 / 为什么 + … ？",
+    explain:"Không hỏi thật mà nhấn mạnh ý ngược lại: 谁说不是呢 = đúng vậy; 怎么能查到 = không thể tra được.",
+    ex:[["这里离苏州这么近，我们为什么不去苏州玩玩呢？", "Đây gần Tô Châu thế, sao chúng ta không đi Tô Châu chơi? (= nên đi)"], ["我们连手机都没有，怎么能查到这些信息啊？", "Ngay cả điện thoại cũng không có, làm sao tra được thông tin này? (= không tra được)"]],
+    qs:[["“谁说不是呢？” nghĩa là gì?", ["Đúng vậy", "Ai nói thế?", "Không phải vậy", "Không biết"], 0], ["我们连手机都没有，___能查到这些信息啊？", ["怎么", "什么", "谁", "哪"], 0], ["Câu phản vấn dạng khẳng định biểu thị ý gì?", ["Phủ định", "Khẳng định", "Nghi vấn thật", "Cảm thán"], 0]] },
+  { id:"g20-3", bai:20, key:"×就×（点儿）吧", title:"… thì cứ … (đi)", formula:"A + 就 + A (+点儿) + 吧",
+    explain:"Lặp lại cùng một tính từ/động từ quanh 就, biểu thị chấp nhận, thỏa hiệp với một điểm chưa tốt vì có lý do quan trọng hơn.",
+    ex:[["远就远吧，至少房租便宜。", "Xa thì xa vậy, ít nhất tiền thuê rẻ."], ["慢就慢点儿吧，安全最重要。", "Chậm thì chậm một chút, an toàn là quan trọng nhất."]],
+    qs:[["累就___点儿吧，很值得。", ["累", "很累", "不累", "太累"], 0], ["远___远吧，至少房租便宜。", ["就", "也", "才", "都"], 0], ["Mẫu ×就×吧 thể hiện thái độ gì?", ["Chấp nhận, thỏa hiệp", "Tức giận", "Ngạc nhiên", "Từ chối"], 0]] },
+  { id:"g20-4", bai:20, key:"要是……，（就）……，否则……", title:"Nếu… thì…, nếu không thì…", formula:"要是 + giả định，(就) + hành động，否则 + hậu quả",
+    explain:"Kết hợp giả định (要是……就……) với hậu quả nếu không làm (否则……).",
+    ex:[["要是出去的话，咱们就爬山，否则我哪儿都不去。", "Nếu đi ra ngoài thì chúng ta leo núi, nếu không thì tôi chẳng đi đâu cả."], ["要是你同意，这个计划就通过，否则需要重新讨论。", "Nếu bạn đồng ý thì kế hoạch được thông qua, nếu không thì phải thảo luận lại."]],
+    qs:[["___你同意的话，这个计划就通过。", ["要是", "难道", "否则", "到底"], 0], ["要是路上堵车，你们就改乘地铁，___会迟到。", ["否则", "而且", "于是", "难道"], 0], ["否则 dẫn ra nội dung gì?", ["Hậu quả nếu không làm", "Nguyên nhân", "Ví dụ", "Mục đích"], 0]] }
 ];
 
 /* ---------- authentication & progress ---------- */
@@ -761,13 +994,13 @@ ACTIONS.showSpeakingType = btn => window.showSpeakingType(btn.dataset.type);
 ACTIONS.backSpeaking = () => { renderSpeakingGuide($('#view')); window.scrollTo({top:0,behavior:'smooth'}); };
 const spkBtn = (text, label) => `<button class="icon-btn" data-say="${h(text)}" aria-label="${h(label || 'Nghe')}" title="Nghe">${ICON.spk}</button>`;
 const lessonOptions = (sel, withAll = true) =>
-  (withAll ? `<option value="all" ${sel === 'all' ? 'selected' : ''}>Tất cả (上 bài 1–10)</option>` : '') +
-  BOOK_A.map(b => `<option value="${b}" ${String(sel) === String(b) ? 'selected' : ''}>Bài ${b} · ${h(LESSON_INFO[b].title)}</option>`).join('') +
+  (withAll ? `<option value="all" ${sel === 'all' ? 'selected' : ''}>Tất cả (bài 1–20)</option>` : '') +
+  BOOK_ALL.map(b => `<option value="${b}" ${String(sel) === String(b) ? 'selected' : ''}>Bài ${b} · ${h(LESSON_INFO[b].title)}</option>`).join('') +
   `<option value="khac" ${sel === 'khac' ? 'selected' : ''}>Từ bổ sung (chưa gán bài)</option>`;
 const poolFor = sel => {
   if (Array.isArray(sel)) {
     const chosen = new Set(sel.map(String));
-    return BOOK_A.filter(b => chosen.has(String(b))).flatMap(lessonWords);
+    return BOOK_ALL.filter(b => chosen.has(String(b))).flatMap(lessonWords);
   }
   return sel === 'all' ? VOCAB.filter(w => w.bai != null) : lessonWords(sel);
 };
@@ -799,18 +1032,31 @@ function renderRoadmap(v) {
       <div class="stat"><b>${due}</b><span>từ đến hạn ôn hôm nay</span></div>
       <div class="stat"><b>${knownN}/${VOCAB.length}</b><span>từ đã nhớ</span></div>
       <div class="stat"><b>${acc}</b><span>tỉ lệ đúng khi luyện tập</span></div>
-      <div class="stat"><b>${P.done.length}/10</b><span>bài quyển 上 đã học</span></div>
+      <div class="stat"><b>${P.done.length}/20</b><span>bài đã học trên lớp</span></div>
     </div>
     <div class="row" style="margin-top:16px">
       <button class="btn pri" data-act="quickReview">${due ? `Ôn ${due} từ đến hạn` : 'Học từ mới bằng flashcard'}</button>
       <button class="btn" data-go="luyen-tap">Làm bài luyện tập</button>
     </div>
-    <div class="book-head"><span class="hz">上册</span><h2 style="margin:0">Quyển thượng · Bài 1–10</h2><span class="muted small">${assigned.length} từ đã gán bài</span></div>
-    <div class="lessons">${BOOK_A.map(lessonCard).join('')}${lessonCard('khac')}</div>
-    <div class="book-head"><span class="hz">下册</span><h2 style="margin:0">Quyển hạ · Bài 11–20</h2><span class="muted small">Chưa có dữ liệu</span></div>
-    <div class="lessons">${BOOK_B.map(b => `<div class="lesson soon"><div class="lesson-num"><b>Bài ${b}</b><span class="chip">Sắp có</span></div><div class="small muted">Thêm từ vựng vào file dữ liệu để mở bài này.</div></div>`).join('')}</div>`;
+    ${bookSection('A', '上册', 'Quyển thượng · Bài 1–10', BOOK_A, false)}
+    ${bookSection('B', '下册', 'Quyển hạ · Bài 11–20', BOOK_B, true)}`;
 }
-ACTIONS.quickReview = () => { fc.cfg = { lessons:BOOK_A.map(String), src:'due', mode:'zh' }; startFlash(); };
+/* Mỗi quyển là một khối thu gọn/mở rộng; trạng thái được nhớ trên trình duyệt. */
+function bookSection(key, hz, title, list, openByDefault) {
+  const open = LS.get('hsk4:book-open:' + key, openByDefault);
+  const n = VOCAB.filter(w => list.includes(w.bai)).length;
+  const done = list.filter(b => P.done.includes(String(b))).length;
+  const extra = key === 'A' && lessonWords('khac').length ? lessonCard('khac') : '';
+  return `<details class="book" data-book="${key}" ${open ? 'open' : ''}>
+    <summary class="book-head"><span class="hz">${hz}</span><h2 style="margin:0">${title}</h2><span class="muted small">${n} từ · đã học ${done}/${list.length} bài</span><span class="book-toggle" aria-hidden="true"></span></summary>
+    <div class="lessons">${list.map(lessonCard).join('')}${extra}</div>
+  </details>`;
+}
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d && d.classList && d.classList.contains('book')) LS.set('hsk4:book-open:' + d.dataset.book, d.open);
+}, true);
+ACTIONS.quickReview = () => { fc.cfg = { lessons:BOOK_ALL.map(String), src:'due', mode:'zh' }; startFlash(); };
 
 /* ---------- lesson detail ---------- */
 function renderLesson(v, b) {
@@ -830,6 +1076,7 @@ function renderLesson(v, b) {
     </div>
     <div class="stack">
       ${window.renderLessonTexts ? window.renderLessonTexts(b, h) : ''}
+      ${window.renderWritingPractice ? window.renderWritingPractice(b, h) : ''}
       <details class="lesson-collapsible" open><summary><div><div class="eyebrow">Danh sách từ vựng</div><h2>Từ mới · ${ws.length} từ</h2></div><span class="collapse-label" aria-hidden="true"></span></summary><div class="lesson-collapsible-body" data-ink="vocab">${vocabTable(ws)}</div></details>
       ${window.renderLessonReferences ? window.renderLessonReferences(b, h) : ''}
       ${gps.length ? `<section data-ink="grammar"><h2>Ngữ pháp trọng điểm</h2><div class="stack">${gps.map(grammarBlock).join('')}</div></section>` : ''}
@@ -847,7 +1094,7 @@ function vocabTable(ws) {
     <tbody>${ws.map(w => `<tr>
       <td class="w"><span class="lvl l${Math.min(3, Math.ceil(box(w.id) / 2))}" title="Mức nhớ"></span>${h(w.tu)}</td>
       <td class="py">${h(w.pinyin)}</td><td class="small muted">${h(w.tuLoai)}</td><td>${h(w.nghia)}</td>
-      <td class="ex">${h(w.viDu)}</td><td class="small">${w.bai ?? '–'}</td>
+      <td class="ex">${h(w.viDu)}${w.viDuVi ? `<div class="small muted" style="font-family:var(--ui)">${h(w.viDuVi)}</div>` : ''}${w.viTri ? `<div class="small" style="font-family:var(--ui);color:var(--accent);margin-top:4px">${h(w.viTri)}</div>` : ''}</td><td class="small">${w.bai ?? '–'}</td>
       <td><div class="row" style="gap:6px;flex-wrap:nowrap">${spkBtn(w.tu, 'Nghe ' + w.tu)}${spkBtn(w.viDu, 'Nghe câu ví dụ')}</div></td></tr>`).join('')}</tbody></table></div>`;
 }
 const vf = { q:'', lesson:'all-any', cls:'' };
@@ -880,10 +1127,10 @@ function renderVocab(v) {
 }
 
 /* ---------- 3. Flashcards ---------- */
-const fc = { cfg:{ lessons:BOOK_A.map(String), src:'due', mode:'zh' }, deck:[], i:0, flipped:false, done:0 };
+const fc = { cfg:{ lessons:BOOK_ALL.map(String), src:'due', mode:'zh' }, deck:[], i:0, flipped:false, done:0 };
 function renderFlashSetup(v) {
   const c = fc.cfg;
-  if (!Array.isArray(c.lessons)) c.lessons = c.lesson === 'all' ? BOOK_A.map(String) : [String(c.lesson || 1)];
+  if (!Array.isArray(c.lessons)) c.lessons = c.lesson === 'all' ? BOOK_ALL.map(String) : [String(c.lesson || 1)];
   const pool = poolFor(c.lessons);
   const dueN = pool.filter(w => isDue(w.id)).length, newN = pool.filter(w => !seen(w.id)).length, wrongN = pool.filter(w => P.wrongs[w.id]).length;
   v.innerHTML = `
@@ -892,7 +1139,7 @@ function renderFlashSetup(v) {
     <div class="panel stack">
       <fieldset style="border:0;padding:0;margin:0;min-width:0">
         <legend style="font-weight:700;margin-bottom:10px">Chọn các bài muốn học</legend>
-        <div class="lesson-picks" id="lessonPicks">${BOOK_A.map(b => `<label class="lesson-pick"><input type="checkbox" name="flesson" value="${b}" ${c.lessons.includes(String(b)) ? 'checked' : ''}><span><b>Bài ${b}</b> · <span class="hz">${h(LESSON_INFO[b].title)}</span></span></label>`).join('')}</div>
+        <div class="lesson-picks" id="lessonPicks">${BOOK_ALL.map(b => `<label class="lesson-pick"><input type="checkbox" name="flesson" value="${b}" ${c.lessons.includes(String(b)) ? 'checked' : ''}><span><b>Bài ${b}</b> · <span class="hz">${h(LESSON_INFO[b].title)}</span></span></label>`).join('')}</div>
         <div class="row" style="margin-top:10px"><button class="btn ghost small" type="button" id="flashAll">Chọn tất cả</button><button class="btn ghost small" type="button" id="flashNone">Bỏ chọn</button><span class="small muted" id="flashScope"></span></div>
       </fieldset>
       <div class="filters" style="margin:0">
@@ -947,7 +1194,7 @@ function drawCard() {
   }
   const w = byId[fc.deck[fc.i]], zh = fc.cfg.mode === 'zh';
   const chosenLessons = fc.cfg.lessons || [];
-  const scopeLabel = chosenLessons.length === BOOK_A.length ? 'Bài 1–10' : chosenLessons.map(b => `Bài ${b}`).join(', ');
+  const scopeLabel = chosenLessons.length === BOOK_ALL.length ? 'Bài 1–20' : chosenLessons.map(b => `Bài ${b}`).join(', ');
   const front = zh ? `<div><div class="big">${h(w.tu)}</div></div>` : `<div><div class="vi">${h(w.nghia)}</div><div class="meta"><span class="chip">${h(w.tuLoai)}</span></div></div>`;
   const back = `<div><div class="big">${h(w.tu)}</div><div class="py">${h(w.pinyin)}</div>
       <div class="vi" style="margin-top:8px;font-size:22px">${h(w.nghia)}</div>
@@ -1008,7 +1255,7 @@ ACTIONS.gAns = t => {
 function renderGrammar(v) {
   v.innerHTML = `<h1>Ngữ pháp trọng điểm</h1>
     <p class="lede">Mỗi điểm gồm công thức, giải thích ngắn, câu ví dụ có âm thanh và 3 câu bài tập chọn đáp án.</p>
-    <div class="filters"><label class="field" for="gl">Lọc theo bài<select id="gl"><option value="">Tất cả</option>${BOOK_A.map(b => `<option value="${b}">Bài ${b}</option>`).join('')}<option value="null">Bổ sung</option></select></label></div>
+    <div class="filters"><label class="field" for="gl">Lọc theo bài<select id="gl"><option value="">Tất cả</option>${BOOK_ALL.map(b => `<option value="${b}">Bài ${b}</option>`).join('')}<option value="null">Bổ sung</option></select></label></div>
     <div class="stack" id="glist"></div>`;
   const draw = f => { const gs = GRAMMAR.filter(g => f === '' || String(g.bai) === f); $('#glist').innerHTML = gs.length ? gs.map((g, i) => grammarBlock(g, i === 0)).join('') : '<div class="empty">Bài này chưa có điểm ngữ pháp.</div>'; };
   $('#gl').addEventListener('change', e => draw(e.target.value)); draw('');
@@ -1119,7 +1366,7 @@ function drawQ() {
 function finishQ(ok) { qz.answered = true; if (ok) qz.score++; recordAnswer(qz.qs[qz.i].wid, ok); drawQ(); }
 ACTIONS.qAns = t => { if (qz.answered) return; qz.chosen = +t.dataset.oi; finishQ(qz.qs[qz.i].opts[qz.chosen].correct); };
 ACTIONS.qNext = () => { qz.i++; qz.answered = false; qz.chosen = null; qz.typed = ''; drawQ(); };
-ACTIONS.wrongFlash = () => { fc.cfg = { lessons:BOOK_A.map(String), src:'wrong', mode:'zh' }; startFlash(); };
+ACTIONS.wrongFlash = () => { fc.cfg = { lessons:BOOK_ALL.map(String), src:'wrong', mode:'zh' }; startFlash(); };
 
 /* ---------- 6. Mock test ---------- */
 const mock = { qs:[], i:0, ans:{}, end:0, timer:null, lesson:'all', submitted:false };
@@ -1233,7 +1480,7 @@ Từ hay sai: ${wr || 'không có'}`;
 }
 function renderProgress(v) {
   const wrongs = Object.entries(P.wrongs).sort((a, b) => b[1] - a[1]).slice(0, 15);
-  const perLesson = BOOK_A.concat('khac').map(b => { const ws = lessonWords(b); return [b, ws.filter(w => known(w.id)).length, ws.filter(w => seen(w.id)).length, ws.length]; });
+  const perLesson = BOOK_ALL.concat('khac').map(b => { const ws = lessonWords(b); return [b, ws.filter(w => known(w.id)).length, ws.filter(w => seen(w.id)).length, ws.length]; });
   const acc = P.quiz.total ? Math.round(P.quiz.correct / P.quiz.total * 100) + '%' : '–';
   v.innerHTML = `<h1>Tiến độ của bạn</h1>
     <p class="lede">Dữ liệu lưu trên trình duyệt của máy này. Mỗi học viên nên dùng một hồ sơ riêng; gửi báo cáo cho giáo viên bằng nút sao chép bên dưới.</p>
@@ -1280,6 +1527,5 @@ setSide(LS.get('hsk4:side-collapsed', false));
 
 initAuth();
 </script>
-<script src="./ink.js"></script>
 
 </body></html>

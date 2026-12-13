@@ -109,6 +109,14 @@
   .w70-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .w70-words>span{background:var(--surface);border-radius:10px;padding:5px 10px}
   .w70-words .hz{font-size:18px;font-weight:700;color:var(--accent)}.w70-words small{color:var(--ink-2)}.w70-words em{font-style:normal;font-size:13px}
+  .w70-fr{border-left:4px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+  .w70-fr.mo{border-color:#1E4E9A}.w70-fr.than{border-color:var(--accent)}.w70-fr.ket{border-color:var(--warn)}
+  .w70-fr .h{display:flex;align-items:center;gap:6px}
+  .w70-mau{font-size:17px;font-weight:700;color:var(--accent)}
+  .w70-frs{margin:0;padding-left:20px;display:grid;gap:4px}
+  .w70-sp{display:grid;gap:4px;border-radius:12px;padding:10px 12px}
+  .w70-sp.mo{background:rgba(30,78,154,.07)}.w70-sp.than{background:rgba(13,117,99,.07)}.w70-sp.ket{background:rgba(169,111,23,.09)}
+  .w70-top .w70-ans{margin-top:8px}
   @media(max-width:980px){.w70-sec-nav{position:static}}
   @media(max-width:620px){.w70-essay{font-size:17px}.w70-card{min-height:160px}}
   `;
@@ -168,18 +176,27 @@
     if (curBtn) nav.scrollLeft = curBtn.offsetLeft - nav.clientWidth / 2 + curBtn.clientWidth / 2;
   }
 
-  const tplRows = t => `<div class="w70-tpl">${t.template.map(r => `<div><span class="w70-role ${r[0]}">${ROLE[r[0]]}</span>${esc(r[1])}</div>`).join('')}</div>`;
+  const cnt = x => x.replace(/[，。：、！？；“”（）\s]/g, '').length;
   const pat = (p, mean, ex, cls = '') => `<div class="w70-pat ${cls}"><span class="p">${esc(p)}</span><span class="small muted">${esc(mean)}</span>
-    <span class="w70-apply">Ví dụ áp dụng: <span class="hz">${esc(ex)}</span></span></div>`;
+    ${ex ? `<span class="w70-apply">Ví dụ áp dụng: <span class="hz">${esc(ex)}</span></span>` : ''}</div>`;
 
-  const sample = sm => `
-      <div class="w70-block"><h3>Bài mẫu theo khung</h3>
-        <div class="small muted">Đề: <span class="hz">${esc(sm.title)}</span> (đề mẫu chính thức). Bấm vào từng câu để xem câu đó dùng mẫu nào.</div>
-        <div class="w70-essay">${sm.sents.map((x, i) => `<span class="s ${x[0]}" data-w70-s="${i}">${esc(x[1])}</span>`).join('')} ${say(sm.sents.map(x => x[1]).join(''))}</div>
-        <div class="small muted">≈ ${sm.sents.map(x => x[1]).join('').replace(/[，。：、！？；“”]/g, '').length} chữ</div>
-        <ul class="w70-note">${sm.sents.map((x, i) => `<li data-w70-n="${i}"><span class="w70-role ${x[0]}">${ROLE[x[0]]}</span><div><div class="zh">${esc(x[1])}</div><div class="small muted">${esc(x[2])}</div></div></li>`).join('')}</ul>
-        <div class="w70-vi">${esc(sm.vi)}</div>
+  const framePart = (role, f) => `
+      <div class="w70-fr ${role}">
+        <div class="h"><span class="w70-role ${role}">${ROLE[role]}</span><span class="small muted">${esc(f.len)}</span></div>
+        <div><b>Làm gì:</b> ${esc(f.what)}</div>
+        ${f.mau ? `<div><b>Mẫu:</b>${f.mau.map(m => `<div class="hz w70-mau">${esc(m)}</div>`).join('')}</div>` : ''}
+        ${f.steps ? `<ol class="w70-frs">${f.steps.map(x => `<li>${esc(x[0])}<div class="hz w70-mau">${esc(x[1])}</div></li>`).join('')}</ol>` : ''}
+        <div><b>Ví dụ:</b> <span class="hz">${esc(f.vd)}</span></div>
       </div>`;
+
+  const sampleBox = (sm, i) => {
+    const all = sm.parts.map(x => x[2]).join('');
+    return `
+      <div class="w70-block"><h3><span class="no">${i + 1}</span>Bài mẫu: <span class="hz">${esc(sm.title)}</span></h3>
+        ${sm.parts.map(x => `<div class="w70-sp ${x[0]}"><div><span class="w70-role ${x[0]}">${ROLE[x[0]]}</span><b>${esc(x[1])}</b></div><div class="w70-essay">${esc(x[2])}</div></div>`).join('')}
+        <div class="w70-count-line small muted">Cả bài ≈ ${cnt(all)} chữ ${say(all)}</div>
+      </div>`;
+  };
 
   const RENDER = {
     'cach-lam': t => `
@@ -189,11 +206,13 @@
         <p class="muted" style="margin:0">Đề có một trong các từ khóa trên → thuộc dạng <b>${esc(t.name.toLowerCase())}</b>. ${esc(t.focus)}</p>
       </div>
       <div class="w70-block">
-        <h3><span class="no">2</span>Đề đã xuất hiện (${t.exams.length} đề)</h3>
-        <p class="small muted" style="margin:0">HSK4 3.0 đến nay mới công bố <b>1 đề câu 70</b> (đề mẫu chính thức). Các đề còn lại là đề thật của <b>HSKK – phần 回答问题</b> (đề nói), cùng chủ đề với câu 70 nên dùng để luyện viết: thêm câu lệnh <span class="hz">请写一篇不少于80字的短文，</span> phía trước. Bấm mã đề để mở bản gốc.</p>
-        <ol class="w70-top">${t.exams.map((x, i) => `<li><span class="k">${i + 1}</span><div><div class="zh">${esc(x.zh)} ${say(x.zh)}</div><div class="small">${esc(x.vi)}</div>
-          <div style="margin-top:4px"><a class="w70-src ${x.src}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>
-          <div class="small muted" style="margin-top:4px">Gợi ý: ${esc(x.hint)}</div></div></li>`).join('')}</ol>
+        <h3><span class="no">2</span>Các đề hay gặp (${t.exams.length} đề)</h3>
+        <div><button class="btn" data-w70="toggle-top" aria-expanded="false">Mở rộng ▾</button></div>
+        <ol class="w70-top w70-hidden">${t.exams.map((x, i) => `<li><span class="k">${i + 1}</span><div><div class="zh">${esc(x.zh)} ${say(x.zh)}</div>
+          ${x.src ? `<div style="margin-top:4px"><a class="w70-src" href="${esc(x.src.url)}" target="_blank" rel="noopener">${esc(x.src.label)}</a></div>` : ''}
+          <div style="margin-top:8px"><button class="btn ghost" data-w70="toggle-essay" aria-expanded="false">Xem bài mẫu ▾</button></div>
+          <div class="w70-ans w70-hidden">${esc(x.essay)} ${say(x.essay)}<div class="small muted" style="font-family:inherit">≈ ${cnt(x.essay)} chữ${i < t.samples.length ? ' · phân tích từng phần ở mục Khung viết' : ''}</div></div>
+          </div></li>`).join('')}</ol>
       </div>
       <div class="w70-block">
         <h3><span class="no">3</span>Các bước triển khai</h3>
@@ -220,16 +239,20 @@
       <div class="w70-block"><h3><span class="w70-role mo">Mở bài</span>Mở bài vạn năng</h3>${t.open.map(o => pat(o[0], o[1], o[2])).join('')}</div>
       <div class="w70-block"><h3><span class="w70-role ket">Kết bài</span>Kết bài vạn năng</h3>${t.close.map(o => pat(o[0], o[1], o[2], 'w70-ok')).join('')}</div>`,
 
-    'khung': t => `${tplRows(t)}<div class="w70-tip">${esc(t.templateTip)}</div>${t.sample ? sample(t.sample) : ''}`
+    'khung': t => `
+      <div class="w70-block"><h3>Khung chung</h3>
+        ${framePart('mo', t.frame.mo)}${framePart('than', t.frame.than)}${framePart('ket', t.frame.ket)}
+        ${t.frame.variant ? `<div class="w70-tip"><b>Biến thể:</b> ${esc(t.frame.variant)}</div>` : ''}
+      </div>
+      ${t.samples.map(sampleBox).join('')}`
   };
 
   document.addEventListener('click', e => {
-    const s = e.target.closest('[data-w70-s]');
-    if (s) {
-      const box = s.closest('.w70-block'), i = s.dataset.w70S;
-      box.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
-      s.classList.add('on');
-      const n = box.querySelector(`[data-w70-n="${i}"]`); if (n) { n.classList.add('on'); n.scrollIntoView({ block:'nearest', behavior:'smooth' }); }
+    const eb = e.target.closest('[data-w70="toggle-essay"]');
+    if (eb) {
+      const box = eb.parentElement.nextElementSibling, open = box.classList.toggle('w70-hidden') === false;
+      eb.setAttribute('aria-expanded', open);
+      eb.textContent = open ? 'Ẩn bài mẫu ▴' : 'Xem bài mẫu ▾';
       return;
     }
     const b = e.target.closest('[data-w70="toggle-top"]');

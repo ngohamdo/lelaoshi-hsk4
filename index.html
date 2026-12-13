@@ -324,6 +324,8 @@ h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.055em;marg
 <script src="./writing-practice.js"></script>
 <script src="./writing70-data.js?v=20261213b"></script>
 <script src="./writing70.js?v=20261213b"></script>
+<script src="./hskk-pic-data.js?v=20261213a"></script>
+<script src="./hskk-pic.js?v=20261213a"></script>
 <script src="./vocab-data.js"></script>
 <script>
 
@@ -968,7 +970,7 @@ function recordAnswer(id, ok) {
 }
 
 /* ---------- router ---------- */
-const TABS = [['lo-trinh','Lộ trình'],['tu-vung','Từ vựng'],['flashcard','Flashcard'],['ngu-phap','Ngữ pháp'],['luyen-tap','Luyện tập'],['viet-cau-70','Luyện viết câu 70'],['tien-do','Tiến độ'],['bi-kip-thi-noi','Bí kíp thi nói']];
+const TABS = [['lo-trinh','Lộ trình'],['tu-vung','Từ vựng'],['flashcard','Flashcard'],['ngu-phap','Ngữ pháp'],['luyen-tap','Luyện tập'],['viet-cau-70','Luyện viết câu 70'],['tien-do','Tiến độ'],['bi-kip-thi-noi','Bí kíp thi nói'],['mo-ta-anh','Mô tả ảnh HSKK']];
 function go(hash) { if (location.hash.slice(1) === hash) route(); else location.hash = hash; }
 function route() {
   const hsh = (location.hash || '#lo-trinh').slice(1);
@@ -979,7 +981,7 @@ function route() {
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
   const v = $('#view');
   if (hsh.startsWith('bai-')) return renderLesson(v, hsh.slice(4));
-  ({ 'lo-trinh':renderRoadmap, 'tu-vung':renderVocab, 'flashcard':renderFlashSetup, 'ngu-phap':renderGrammar, 'luyen-tap':renderQuizSetup, 'tien-do':renderProgress, 'bi-kip-thi-noi':renderSpeakingGuide, 'viet-cau-70':window.renderWriting70 })[tab](v, hsh);
+  ({ 'lo-trinh':renderRoadmap, 'tu-vung':renderVocab, 'flashcard':renderFlashSetup, 'ngu-phap':renderGrammar, 'luyen-tap':renderQuizSetup, 'tien-do':renderProgress, 'bi-kip-thi-noi':renderSpeakingGuide, 'viet-cau-70':window.renderWriting70, 'mo-ta-anh':window.renderHskkPic })[tab](v, hsh);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

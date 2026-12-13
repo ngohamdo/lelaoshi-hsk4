@@ -1,6 +1,7 @@
 /* Luyện viết câu 70 – HSK4 3.0: 根据给定的话题，写一篇不少于80字的短文.
    Mỗi dạng gồm:
-   - signs: dấu hiệu nhận biết đề      - top5: [đề, nghĩa, gợi ý ý]
+   - signs: dấu hiệu nhận biết đề      - exams: đề đã xuất hiện {zh, vi, src, label, url, hint}
+   - sample (tùy chọn): bài mẫu {title, sents:[[vai, câu, ghi chú]], vi}   - vocab (tùy chọn): [{g: nhóm, w: [[chữ, pinyin, nghĩa]]}]
    - steps: các bước triển khai         - colloc: [cụm từ, nghĩa, câu ví dụ, dịch câu ví dụ]
    - patterns: mẫu câu {p, ex, vi, use = khi nào dùng}                  - open / close: mở bài / kết bài vạn năng [mẫu, nghĩa, ví dụ áp dụng]
    - template: khung viết ("mo" = mở bài, "than" = thân bài, "ket" = kết bài) */
@@ -16,33 +17,6 @@ window.W70_TYPES = [
    "一件让我……的事"
   ],
   "focus": "Kể MỘT sự việc cụ thể có diễn biến và một điểm nhấn. Không liệt kê lịch trình kiểu “sáng… trưa… tối…”.",
-  "top5": [
-   [
-    "最难忘的一次旅行",
-    "Chuyến du lịch đáng nhớ nhất",
-    "Đề mẫu chính thức của câu 70. Kể 1 sự cố/điểm nhấn trong chuyến đi, đừng kể lịch trình từng ngày."
-   ],
-   [
-    "最难忘的一次生日",
-    "Sinh nhật đáng nhớ nhất",
-    "Ai tổ chức, bất ngờ gì, vì sao cảm động."
-   ],
-   [
-    "第一次做饭 / 第一次坐飞机",
-    "Lần đầu nấu ăn / lần đầu đi máy bay",
-    "Cảm xúc lúc đầu (又紧张又激动) → chuyện xảy ra → kết quả."
-   ],
-   [
-    "一件让我感动的事",
-    "Một việc khiến tôi xúc động",
-    "Ai giúp mình, giúp thế nào, mình học được gì."
-   ],
-   [
-    "一次失败的经历",
-    "Một trải nghiệm thất bại",
-    "Nguyên nhân thất bại → bài học → thay đổi sau đó."
-   ]
-  ],
   "steps": [
    [
     "开头 · Mở (≈20 chữ)",
@@ -205,7 +179,226 @@ window.W70_TYPES = [
     "这次经历让我……，我永远也忘不了。"
    ]
   ],
-  "templateTip": "Đề “第一次……” thì mở bằng 我第一次……是在……的时候; đề “一件让我……的事” thì kết bằng cảm xúc đó (感动 / 后悔 / 开心)."
+  "templateTip": "Đề “第一次……” thì mở bằng 我第一次……是在……的时候; đề “一件让我……的事” thì kết bằng cảm xúc đó (感动 / 后悔 / 开心).",
+  "exams": [
+   {
+    "zh": "请写一篇不少于80字的短文，介绍一下你最难忘的一次旅行。",
+    "vi": "Viết đoạn văn ≥80 chữ, giới thiệu chuyến du lịch đáng nhớ nhất của bạn.",
+    "src": "cti",
+    "label": "Đề mẫu chính thức HSK4 3.0 (汉考国际, 12/2025)",
+    "url": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-4-Model-Test.pdf",
+    "hint": "Đề dùng chữ 介绍 nhưng thực chất là KỂ một chuyến đi. Chọn 1 sự cố/điểm nhấn (mưa, lạc đường, gặp người tốt…), không kể lịch trình từng ngày."
+   },
+   {
+    "zh": "请介绍一件值得你骄傲的事情。",
+    "vi": "Hãy kể một việc khiến bạn tự hào.",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81004 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81004.pdf",
+    "hint": "Chọn 1 việc cụ thể (thi đỗ, tự nấu bữa cơm cho gia đình, chạy hết 5km…). Kể: khó khăn lúc đầu → cố gắng thế nào → kết quả → vì sao tự hào."
+   },
+   {
+    "zh": "请简单介绍一下，跟一年前比，你有哪些变化？",
+    "vi": "So với một năm trước, bạn đã thay đổi những gì?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81312 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/intermediateoral/H81312-exam-paper.pdf",
+    "hint": "Dùng 以前……，现在……. Chọn 1–2 thay đổi, mỗi thay đổi gắn với 1 sự việc làm mình thay đổi (từ đó mới có chất 经历)."
+   }
+  ],
+  "sample": {
+   "title": "请写一篇不少于80字的短文，介绍一下你最难忘的一次旅行。",
+   "sents": [
+    [
+     "mo",
+     "去年夏天，我和家人一起去大叻旅行，那是我第一次去那儿。",
+     "Mở bài: trả lời khi nào – với ai – đi đâu. Dùng mẫu “……的时候，我和……一起……，那是我第一次……”."
+    ],
+    [
+     "than",
+     "我们本来打算第二天去爬山，没想到早上突然下起了大雨。",
+     "Điểm nhấn: 本来……，没想到…… + cụm 下起了大雨."
+    ],
+    [
+     "than",
+     "一开始大家都很失望，后来服务员告诉我们，附近有一家有名的咖啡馆。",
+     "Diễn biến theo thời gian: 一开始……，后来……; có cảm xúc 失望."
+    ],
+    [
+     "than",
+     "我们只好去那儿，一边喝咖啡一边听雨。",
+     "Cách xử lý: 只好……; câu dài với 一边……一边……."
+    ],
+    [
+     "ket",
+     "虽然没能去爬山，但是这次旅行让我明白了：计划常常会变，最重要的是和家人在一起。",
+     "Kết bài: bài học với 这次经历/旅行让我明白了…… và 虽然……但是……."
+    ],
+    [
+     "ket",
+     "这次旅行，我永远也忘不了。",
+     "Câu chốt: 永远也忘不了 – trả lời đúng chữ 难忘 trong đề."
+    ]
+   ],
+   "vi": "Mùa hè năm ngoái, tôi cùng gia đình đi du lịch Đà Lạt, đó là lần đầu tiên tôi đến đó. Chúng tôi vốn định hôm sau đi leo núi, không ngờ buổi sáng trời đột nhiên đổ mưa to. Lúc đầu mọi người đều rất thất vọng, sau đó nhân viên phục vụ nói với chúng tôi gần đây có một quán cà phê nổi tiếng. Chúng tôi đành đến đó, vừa uống cà phê vừa nghe mưa. Tuy không leo núi được, nhưng chuyến đi này giúp tôi hiểu: kế hoạch thường thay đổi, quan trọng nhất là được ở bên gia đình. Chuyến đi này, tôi mãi mãi không quên được."
+  },
+  "vocab": [
+   {
+    "g": "Thời gian & trình tự",
+    "w": [
+     [
+      "那天",
+      "nà tiān",
+      "hôm đó"
+     ],
+     [
+      "当时",
+      "dāngshí",
+      "lúc đó"
+     ],
+     [
+      "一开始",
+      "yì kāishǐ",
+      "lúc đầu"
+     ],
+     [
+      "后来",
+      "hòulái",
+      "sau đó"
+     ],
+     [
+      "接着",
+      "jiēzhe",
+      "tiếp theo"
+     ],
+     [
+      "突然",
+      "tūrán",
+      "đột nhiên"
+     ],
+     [
+      "没想到",
+      "méi xiǎngdào",
+      "không ngờ"
+     ],
+     [
+      "终于",
+      "zhōngyú",
+      "cuối cùng (sau cố gắng)"
+     ],
+     [
+      "最后",
+      "zuìhòu",
+      "cuối cùng"
+     ],
+     [
+      "从那以后",
+      "cóng nà yǐhòu",
+      "từ đó về sau"
+     ]
+    ]
+   },
+   {
+    "g": "Cảm xúc",
+    "w": [
+     [
+      "紧张",
+      "jǐnzhāng",
+      "căng thẳng"
+     ],
+     [
+      "激动",
+      "jīdòng",
+      "xúc động, phấn khích"
+     ],
+     [
+      "兴奋",
+      "xīngfèn",
+      "hào hứng"
+     ],
+     [
+      "感动",
+      "gǎndòng",
+      "cảm động"
+     ],
+     [
+      "失望",
+      "shīwàng",
+      "thất vọng"
+     ],
+     [
+      "后悔",
+      "hòuhuǐ",
+      "hối hận"
+     ],
+     [
+      "骄傲",
+      "jiāo'ào",
+      "tự hào"
+     ],
+     [
+      "害怕",
+      "hàipà",
+      "sợ"
+     ],
+     [
+      "难过",
+      "nánguò",
+      "buồn"
+     ],
+     [
+      "放松",
+      "fàngsōng",
+      "thư giãn, thả lỏng"
+     ]
+    ]
+   },
+   {
+    "g": "Kết quả & bài học",
+    "w": [
+     [
+      "难忘",
+      "nánwàng",
+      "khó quên"
+     ],
+     [
+      "印象",
+      "yìnxiàng",
+      "ấn tượng"
+     ],
+     [
+      "经验",
+      "jīngyàn",
+      "kinh nghiệm"
+     ],
+     [
+      "收获",
+      "shōuhuò",
+      "thu hoạch, điều học được"
+     ],
+     [
+      "明白",
+      "míngbai",
+      "hiểu ra"
+     ],
+     [
+      "学会",
+      "xuéhuì",
+      "học được"
+     ],
+     [
+      "改变",
+      "gǎibiàn",
+      "thay đổi"
+     ],
+     [
+      "成长",
+      "chéngzhǎng",
+      "trưởng thành"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "dang-2",
@@ -218,33 +411,6 @@ window.W70_TYPES = [
    "介绍一下……"
   ],
   "focus": "Chọn 2–3 đặc điểm nổi bật, MỖI đặc điểm phải có một ví dụ cụ thể. Tránh chỉ khen chung chung “很好、很漂亮”.",
-  "top5": [
-   [
-    "我最好的朋友",
-    "Người bạn thân nhất",
-    "Tính cách + 1 lần bạn giúp mình."
-   ],
-   [
-    "我最喜欢的老师",
-    "Giáo viên yêu thích",
-    "2 đặc điểm (耐心、幽默…) + 1 câu chuyện nhỏ trên lớp."
-   ],
-   [
-    "我的家乡",
-    "Quê hương tôi",
-    "Vị trí → phong cảnh/ẩm thực → tình cảm."
-   ],
-   [
-    "我最喜欢的节日",
-    "Ngày lễ yêu thích",
-    "Ngày lễ nào, cả nhà làm gì, vì sao thích."
-   ],
-   [
-    "我的兴趣爱好",
-    "Sở thích của tôi",
-    "Sở thích gì, bắt đầu khi nào, mang lại lợi ích gì."
-   ]
-  ],
   "steps": [
    [
     "开头 · Mở (≈15–20 chữ)",
@@ -407,7 +573,65 @@ window.W70_TYPES = [
     "所以，……对我的影响很大 / 我非常喜欢……。"
    ]
   ],
-  "templateTip": "Giới thiệu người: tính cách + 1 câu chuyện nhỏ. Giới thiệu nơi chốn: vị trí + phong cảnh/ẩm thực + cảm xúc. Giới thiệu đồ vật: ai tặng/mua khi nào + công dụng + ý nghĩa."
+  "templateTip": "Giới thiệu người: tính cách + 1 câu chuyện nhỏ. Giới thiệu nơi chốn: vị trí + phong cảnh/ẩm thực + cảm xúc. Giới thiệu đồ vật: ai tặng/mua khi nào + công dụng + ý nghĩa.",
+  "exams": [
+   {
+    "zh": "你最想感谢的人是谁？为什么？",
+    "vi": "Người bạn muốn cảm ơn nhất là ai? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81311 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/intermediateoral/H81311-exam-paper.pdf",
+    "hint": "Giới thiệu người đó (quan hệ, tính cách) + 1 việc người đó đã giúp mình."
+   },
+   {
+    "zh": "你有什么兴趣和爱好？请谈谈它对你的影响。",
+    "vi": "Bạn có sở thích gì? Hãy nói về ảnh hưởng của nó đối với bạn.",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81001 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H81001.pdf",
+    "hint": "Sở thích là gì, bắt đầu từ khi nào, 2 ảnh hưởng tốt (sức khỏe, bạn bè…)."
+   },
+   {
+    "zh": "你喜欢和什么样的人交朋友？为什么？",
+    "vi": "Bạn thích kết bạn với kiểu người nào? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81003 · phần 回答问题",
+    "url": "https://www.chinesetest.cn/userfiles/file/HSKK/HSKK2/H81003.pdf",
+    "hint": "2 đặc điểm (诚实, 幽默…), mỗi đặc điểm 1 lý do hoặc ví dụ một người bạn."
+   },
+   {
+    "zh": "你喜欢做什么样的工作？为什么？",
+    "vi": "Bạn thích làm công việc như thế nào? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81004 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81004.pdf",
+    "hint": "Nêu công việc/đặc điểm công việc + 2 lý do (hợp tính cách, có cơ hội học hỏi)."
+   },
+   {
+    "zh": "你喜欢看新闻吗？为什么？",
+    "vi": "Bạn có thích xem tin tức không? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81105 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81105.pdf",
+    "hint": "Trả lời rõ thích/không, thường xem ở đâu, lúc nào, 2 lý do."
+   },
+   {
+    "zh": "你喜欢什么运动？为什么？",
+    "vi": "Bạn thích môn thể thao nào? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81106 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81106.pdf",
+    "hint": "Môn gì, chơi với ai, bao lâu một lần, lợi ích."
+   },
+   {
+    "zh": "你喜欢唱歌吗？为什么？",
+    "vi": "Bạn có thích hát không? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81107 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81107.pdf",
+    "hint": "Thích/không + thường hát khi nào, hát bài gì, hát giúp mình thế nào."
+   }
+  ]
  },
  {
   "id": "dang-3",
@@ -420,33 +644,6 @@ window.W70_TYPES = [
    "……的方法"
   ],
   "focus": "Đưa ra 2–3 cách làm. Mỗi cách nói rõ LÀM GÌ (cụ thể: bao lâu, khi nào) và TÁC DỤNG. Dùng từ nối thứ tự để bài mạch lạc.",
-  "top5": [
-   [
-    "我是怎么学习中文的",
-    "Tôi học tiếng Trung như thế nào",
-    "3 cách: nghe – ghi từ – nói với người Trung Quốc; có thời gian cụ thể."
-   ],
-   [
-    "怎样保持身体健康",
-    "Cách giữ gìn sức khỏe",
-    "Ăn uống – tập luyện – nghỉ ngơi."
-   ],
-   [
-    "我平时是怎么锻炼身体的",
-    "Tôi thường tập thể dục như thế nào",
-    "Môn gì, mấy lần/tuần, mỗi lần bao lâu, hiệu quả."
-   ],
-   [
-    "怎样减少生活中的压力",
-    "Cách giảm áp lực cuộc sống",
-    "Vận động – nói chuyện với bạn – sắp xếp thời gian."
-   ],
-   [
-    "我平时是怎么省钱的",
-    "Tôi thường tiết kiệm tiền như thế nào",
-    "Để dành trước – nghĩ kỹ trước khi mua – tự nấu ăn."
-   ]
-  ],
   "steps": [
    [
     "开头 · Mở (≈15 chữ)",
@@ -609,7 +806,49 @@ window.W70_TYPES = [
     "坚持了……以后，我……。我觉得最重要的是……。"
    ]
   ],
-  "templateTip": "Đề “我平时是怎么……的” viết ở ngôi “tôi” (我平时……); đề “怎样……” có thể viết khuyên chung (我们应该/要……). Mỗi cách nên có con số cụ thể (二十分钟、每周三次) để bài có sức thuyết phục."
+  "templateTip": "Đề “我平时是怎么……的” viết ở ngôi “tôi” (我平时……); đề “怎样……” có thể viết khuyên chung (我们应该/要……). Mỗi cách nên có con số cụ thể (二十分钟、每周三次) để bài có sức thuyết phục.",
+  "exams": [
+   {
+    "zh": "周末你一般是怎么安排的？",
+    "vi": "Cuối tuần bạn thường sắp xếp thế nào?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H80000 – đề mẫu · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H80000.pdf",
+    "hint": "Dùng 首先/然后/最后 hoặc 上午/下午/晚上, cuối bài nói vì sao thích sắp xếp như vậy."
+   },
+   {
+    "zh": "烦恼的时候，你会怎么办？",
+    "vi": "Khi phiền muộn, bạn sẽ làm gì?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81210 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H81210.pdf",
+    "hint": "2–3 cách (nghe nhạc, nói chuyện với bạn, chạy bộ), mỗi cách kèm hiệu quả."
+   },
+   {
+    "zh": "如果朋友和你约会时迟到了，你会怎么样？",
+    "vi": "Nếu bạn bè đến muộn khi hẹn với bạn, bạn sẽ thế nào?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81106 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81106.pdf",
+    "hint": "Cách xử lý theo thứ tự: hỏi lý do → thông cảm/nhắc nhở → lần sau làm gì."
+   },
+   {
+    "zh": "遇到压力时，你一般用哪些办法来缓解它？",
+    "vi": "Khi gặp áp lực, bạn thường dùng cách nào để giải tỏa?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91001 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H91001.pdf",
+    "hint": "2–3 cách giảm áp lực + tác dụng. Đề cao cấp, nhưng HSK4 viết được bằng 首先…其次…."
+   },
+   {
+    "zh": "如果别人误会了你，你会怎么办？",
+    "vi": "Nếu người khác hiểu lầm bạn, bạn sẽ làm gì?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91210 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H91210.pdf",
+    "hint": "Bình tĩnh → giải thích → nếu vẫn hiểu lầm thì để thời gian chứng minh."
+   }
+  ]
  },
  {
   "id": "dang-4",
@@ -622,33 +861,6 @@ window.W70_TYPES = [
    "……带来的变化"
   ],
   "focus": "Nêu rõ quan điểm NGAY câu đầu, đưa 2 lý do có ví dụ, có thể nhắc mặt trái bằng 虽然/当然, rồi khẳng định lại quan điểm ở câu cuối.",
-  "top5": [
-   [
-    "手机给生活带来的变化",
-    "Thay đổi do điện thoại mang lại",
-    "So sánh 以前……现在……; nêu cả mặt tốt và mặt xấu."
-   ],
-   [
-    "住在大城市怎么样",
-    "Sống ở thành phố lớn thế nào",
-    "Cơ hội, tiện lợi ↔ đắt đỏ, tắc đường; kết luận rõ."
-   ],
-   [
-    "网上学习的好处",
-    "Lợi ích của học trực tuyến",
-    "Tiện – nhiều tài liệu – xem lại được; nhắc cần tự giác."
-   ],
-   [
-    "我喜欢网上购物吗",
-    "Tôi có thích mua sắm online không",
-    "Trả lời thích/không ngay câu đầu, rồi 2 lý do."
-   ],
-   [
-    "我为什么学习中文",
-    "Tại sao tôi học tiếng Trung",
-    "Lý do công việc + sở thích văn hóa + mục tiêu."
-   ]
-  ],
   "steps": [
    [
     "观点 · Quan điểm (≈15 chữ)",
@@ -811,7 +1023,137 @@ window.W70_TYPES = [
     "总之，我认为……。"
    ]
   ],
-  "templateTip": "HSK4 không cần lập luận xã hội phức tạp: lấy ví dụ từ chính cuộc sống của bạn (gia đình, công việc, việc học) là đủ thuyết phục."
+  "templateTip": "HSK4 không cần lập luận xã hội phức tạp: lấy ví dụ từ chính cuộc sống của bạn (gia đình, công việc, việc học) là đủ thuyết phục.",
+  "exams": [
+   {
+    "zh": "每个人对成功都有自己的理解，请谈谈你的看法。",
+    "vi": "Mỗi người hiểu thành công một kiểu, hãy nói quan điểm của bạn.",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81001 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H81001.pdf",
+    "hint": "Nêu định nghĩa của mình về thành công + 2 lý do/ví dụ + nhắc lại quan điểm."
+   },
+   {
+    "zh": "你对减肥是什么态度？为什么？",
+    "vi": "Bạn có thái độ thế nào với việc giảm cân? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81003 · phần 回答问题",
+    "url": "https://www.chinesetest.cn/userfiles/file/HSKK/HSKK2/H81003.pdf",
+    "hint": "Ủng hộ có điều kiện: giảm cân vì sức khỏe, nhưng phản đối nhịn ăn."
+   },
+   {
+    "zh": "有人说“过程比结果更重要”，你怎么看？",
+    "vi": "Có người nói “quá trình quan trọng hơn kết quả”, bạn nghĩ sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81107 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81107.pdf",
+    "hint": "Đồng ý/không đồng ý rõ ràng + ví dụ học tiếng Trung/thi cử."
+   },
+   {
+    "zh": "你对中学生出国留学怎么看？",
+    "vi": "Bạn nghĩ sao về việc học sinh trung học đi du học?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81210 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H81210.pdf",
+    "hint": "Nêu 1 mặt tốt, 1 mặt chưa tốt, rồi kết luận quan điểm của mình."
+   },
+   {
+    "zh": "你对自己现在的生活满意吗？为什么？",
+    "vi": "Bạn có hài lòng với cuộc sống hiện tại không? Vì sao?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81311 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/intermediateoral/H81311-exam-paper.pdf",
+    "hint": "Hài lòng/chưa + 2 lý do (công việc, gia đình…) + mong muốn."
+   },
+   {
+    "zh": "你对“失败是成功之母”这句话是怎么理解的？",
+    "vi": "Bạn hiểu câu “thất bại là mẹ thành công” thế nào?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81312 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/intermediateoral/H81312-exam-paper.pdf",
+    "hint": "Giải thích câu nói → 1 ví dụ thất bại của mình → bài học."
+   },
+   {
+    "zh": "你认为理想的生活状态是什么样的？请简单说说。",
+    "vi": "Theo bạn, trạng thái sống lý tưởng là thế nào?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H90000 – đề mẫu · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H90000.pdf",
+    "hint": "2–3 yếu tố (sức khỏe, công việc thích, có thời gian cho gia đình)."
+   },
+   {
+    "zh": "有人认为辩论可以让双方取得一致的意见，有人认为辩论会使双方更对立。你怎么看？",
+    "vi": "Có người cho rằng tranh luận giúp hai bên thống nhất, có người cho rằng nó khiến hai bên đối lập hơn. Bạn nghĩ sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H90000 – đề mẫu · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H90000.pdf",
+    "hint": "Chọn 1 phía, nói điều kiện: tranh luận có ích khi hai bên tôn trọng nhau."
+   },
+   {
+    "zh": "要成为一名合格的领导，需要具备哪些基本素质？为什么？",
+    "vi": "Để làm một người lãnh đạo đạt chuẩn cần những tố chất gì? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91001 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H91001.pdf",
+    "hint": "2–3 tố chất (有责任心, 会沟通, 公平) mỗi cái 1 lý do."
+   },
+   {
+    "zh": "你认为小孩子该不该有零花钱？为什么？",
+    "vi": "Trẻ con có nên có tiền tiêu vặt không? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91003 · phần 回答问题",
+    "url": "https://www.chinesetest.cn/userfiles/file/HSKK/HSKK3/H91003.pdf",
+    "hint": "Nên, nhưng bố mẹ cần hướng dẫn cách tiêu: 2 lý do + 1 điều kiện."
+   },
+   {
+    "zh": "有人认为“沉默是金”，你怎么看？为什么？",
+    "vi": "Có người cho rằng “im lặng là vàng”, bạn nghĩ sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91004 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91004.pdf",
+    "hint": "Có lúc đúng, có lúc không: khi nào nên im lặng, khi nào phải nói."
+   },
+   {
+    "zh": "你觉得一个人成熟的标志有哪些？",
+    "vi": "Theo bạn, dấu hiệu một người trưởng thành là gì?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91106 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91106.pdf",
+    "hint": "2–3 dấu hiệu (biết chịu trách nhiệm, kiểm soát cảm xúc, hiểu người khác)."
+   },
+   {
+    "zh": "你觉得第一印象重要吗？为什么？",
+    "vi": "Ấn tượng đầu tiên có quan trọng không? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91106 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91106.pdf",
+    "hint": "Quan trọng (phỏng vấn, gặp bạn mới) nhưng không phải tất cả."
+   },
+   {
+    "zh": "你认为互联网在哪些方面影响了你的生活？",
+    "vi": "Internet ảnh hưởng đến cuộc sống của bạn ở những mặt nào?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91209 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H91209.pdf",
+    "hint": "Học tập, mua sắm, liên lạc: 2 mặt tốt + 1 mặt cần chú ý."
+   },
+   {
+    "zh": "在选择专业时，应该考虑哪些因素？为什么？",
+    "vi": "Khi chọn ngành học nên cân nhắc những yếu tố nào? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91210 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H91210.pdf",
+    "hint": "Sở thích, năng lực, cơ hội việc làm: dùng 首先…其次…最后."
+   },
+   {
+    "zh": "如果你是老板，你希望雇佣什么样的员工？",
+    "vi": "Nếu bạn là ông chủ, bạn muốn tuyển nhân viên thế nào?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91107 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91107.pdf",
+    "hint": "2–3 phẩm chất (认真, 有责任心, 会合作) + lý do."
+   }
+  ]
  },
  {
   "id": "dang-5",
@@ -823,33 +1165,6 @@ window.W70_TYPES = [
    "……和……哪个好"
   ],
   "focus": "Phải CHỌN RÕ một bên ngay câu đầu. So sánh 2 điểm có dùng câu 比; thừa nhận ưu điểm của bên kia bằng 虽然……但是…… rồi quay lại lựa chọn của mình.",
-  "top5": [
-   [
-    "我喜欢城市生活还是农村生活",
-    "Thích sống ở thành thị hay nông thôn",
-    "Chọn 1 bên; so sánh không khí, giao thông, cơ hội."
-   ],
-   [
-    "在家做饭还是在外面吃饭",
-    "Nấu ăn tại nhà hay ăn ngoài",
-    "Sức khỏe, tiền bạc ↔ tiện, không phải rửa bát."
-   ],
-   [
-    "一个人旅行还是和朋友一起旅行",
-    "Du lịch một mình hay cùng bạn",
-    "An toàn, vui ↔ tự do."
-   ],
-   [
-    "我喜欢电子书还是纸质书",
-    "Thích sách điện tử hay sách giấy",
-    "Mắt, sự tập trung ↔ giá rẻ, dễ mang."
-   ],
-   [
-    "一个人工作还是和别人一起工作",
-    "Làm việc một mình hay cùng người khác",
-    "Hợp tác, học hỏi ↔ tự do, tập trung."
-   ]
-  ],
   "steps": [
    [
     "表态 · Chọn (≈15–20 chữ)",
@@ -1012,7 +1327,57 @@ window.W70_TYPES = [
     "虽然A也有……的好处，但是……。所以，对我来说B更适合。"
    ]
   ],
-  "templateTip": "Có thể chọn “tùy tình huống” nhưng vẫn phải nói rõ bình thường bạn chọn bên nào. Đừng viết hai bên dài bằng nhau rồi không kết luận."
+  "templateTip": "Có thể chọn “tùy tình huống” nhưng vẫn phải nói rõ bình thường bạn chọn bên nào. Đừng viết hai bên dài bằng nhau rồi không kết luận.",
+  "exams": [
+   {
+    "zh": "你觉得自己和父母那一代人有什么相同和不同的地方？",
+    "vi": "Bạn và thế hệ bố mẹ có điểm gì giống và khác nhau?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91004 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91004.pdf",
+    "hint": "1 điểm giống (quan tâm gia đình) + 2 điểm khác (công việc, cách giải trí)."
+   },
+   {
+    "zh": "有人选择贷款买房，有人选择存款买房，你会选择哪种方式？为什么？",
+    "vi": "Người vay tiền mua nhà, người tiết kiệm rồi mua. Bạn chọn cách nào? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91105 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91105.pdf",
+    "hint": "Nêu lựa chọn ngay câu đầu, so sánh ưu/nhược mỗi cách, kết lại lựa chọn."
+   },
+   {
+    "zh": "对成功而言，能力和运气，哪个更重要？为什么？",
+    "vi": "Với thành công, năng lực và may mắn cái nào quan trọng hơn? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91107 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91107.pdf",
+    "hint": "A比B更重要 + lý do + 虽然B也……，但是……."
+   },
+   {
+    "zh": "你觉得教育孩子时，鼓励和批评哪个更有效？为什么？",
+    "vi": "Khi dạy con, khen ngợi và phê bình cái nào hiệu quả hơn? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91209 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2022/12/H91209.pdf",
+    "hint": "Chọn 1, thừa nhận cái kia cũng cần, ví dụ từ bản thân."
+   },
+   {
+    "zh": "你认为电子书会取代纸质图书吗？为什么？",
+    "vi": "Sách điện tử có thay thế sách giấy không? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91311 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/advancedoral/H91311-exam-paper.pdf",
+    "hint": "So sánh tiện lợi vs cảm giác đọc → kết luận: 不会完全取代."
+   },
+   {
+    "zh": "选择工作时，你更看重什么？福利待遇、发展前景还是其他方面？为什么？",
+    "vi": "Khi chọn việc, bạn coi trọng gì hơn: đãi ngộ, triển vọng phát triển hay điều khác? Vì sao?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91312 · phần 回答问题",
+    "url": "https://www.scribd.com/document/509929944/H91312",
+    "hint": "Chọn 1 tiêu chí, so với tiêu chí còn lại, 2 lý do."
+   }
+  ]
  },
  {
   "id": "dang-6",
@@ -1025,33 +1390,6 @@ window.W70_TYPES = [
    "最想……"
   ],
   "focus": "Nêu mục tiêu CỤ THỂ, giải thích vì sao, rồi nói các bước thực hiện theo thời gian (先 → 然后 → 最后). Kết bằng quyết tâm/niềm tin.",
-  "top5": [
-   [
-    "我的梦想",
-    "Ước mơ của tôi",
-    "Ước mơ gì → vì sao → các bước thực hiện → niềm tin."
-   ],
-   [
-    "我的新年计划",
-    "Kế hoạch năm mới",
-    "1–2 kế hoạch đo được (通过HSK四级、每周跑步三次)."
-   ],
-   [
-    "我的理想工作",
-    "Công việc lý tưởng",
-    "Nghề gì, vì sao hợp với mình, cần chuẩn bị gì."
-   ],
-   [
-    "我最想去的地方",
-    "Nơi tôi muốn đến nhất",
-    "Nơi nào, vì sao, định đi khi nào/với ai, làm gì ở đó."
-   ],
-   [
-    "我的学习计划",
-    "Kế hoạch học tập",
-    "Mục tiêu + thời hạn + việc làm mỗi ngày/tuần."
-   ]
-  ],
   "steps": [
    [
     "目标 · Mục tiêu (≈15–20 chữ)",
@@ -1214,7 +1552,57 @@ window.W70_TYPES = [
     "我相信，只要……，就一定能……。"
    ]
   ],
-  "templateTip": "Mục tiêu phải đo được (通过HSK四级、每周跑步三次、存十万…), tránh chung chung như “我要努力学习”. Động từ chỉ tương lai: 要、打算、准备、希望; không dùng 了 cho việc chưa xảy ra."
+  "templateTip": "Mục tiêu phải đo được (通过HSK四级、每周跑步三次、存十万…), tránh chung chung như “我要努力学习”. Động từ chỉ tương lai: 要、打算、准备、希望; không dùng 了 cho việc chưa xảy ra.",
+  "exams": [
+   {
+    "zh": "父亲或母亲过生日时，你想送他（她）什么礼物？",
+    "vi": "Khi bố hoặc mẹ sinh nhật, bạn muốn tặng quà gì?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H80000 – đề mẫu · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2023/07/H80000.pdf",
+    "hint": "Quà gì + vì sao chọn + định chuẩn bị thế nào + mong bố/mẹ cảm thấy gì."
+   },
+   {
+    "zh": "如果给你7天假，你打算怎么安排？",
+    "vi": "Nếu được nghỉ 7 ngày, bạn định sắp xếp thế nào?",
+    "src": "hskk",
+    "label": "HSKK trung cấp · H81105 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H81105.pdf",
+    "hint": "Chia thời gian: 前两天…，然后…，最后…; nói lý do của kế hoạch."
+   },
+   {
+    "zh": "如果现在你有一个月的假期，你打算做什么？",
+    "vi": "Nếu bây giờ có một tháng nghỉ, bạn định làm gì?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91003 · phần 回答问题",
+    "url": "https://www.chinesetest.cn/userfiles/file/HSKK/HSKK3/H91003.pdf",
+    "hint": "2–3 việc theo thứ tự + điều mình mong đạt được."
+   },
+   {
+    "zh": "如果可以重新开始，你最想改变什么？",
+    "vi": "Nếu được bắt đầu lại, bạn muốn thay đổi điều gì nhất?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91105 · phần 回答问题",
+    "url": "https://chinesexpert.net/wp-content/uploads/2020/11/H91105.pdf",
+    "hint": "1 điều + vì sao tiếc + nếu làm lại sẽ làm thế nào."
+   },
+   {
+    "zh": "请谈谈你未来5年的人生规划。",
+    "vi": "Hãy nói về kế hoạch cuộc đời 5 năm tới của bạn.",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91311 · phần 回答问题",
+    "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/pastpapers/advancedoral/H91311-exam-paper.pdf",
+    "hint": "Mục tiêu học tập/công việc/cá nhân, dùng 首先…然后…到时候."
+   },
+   {
+    "zh": "你有什么愿望？你打算如何实现它？",
+    "vi": "Bạn có mong ước gì? Bạn định thực hiện nó thế nào?",
+    "src": "hskk-cc",
+    "label": "HSKK cao cấp · H91312 · phần 回答问题",
+    "url": "https://www.scribd.com/document/509929944/H91312",
+    "hint": "Mong ước + 2–3 bước thực hiện + quyết tâm."
+   }
+  ]
  }
 ];
 

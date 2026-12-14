@@ -1,8 +1,8 @@
 /* Mục "Mô tả ảnh HSKK" (看图说话) – giao diện. Nội dung ở hskk-pic-data.js.
-   Địa chỉ: #mo-ta-anh  →  #mo-ta-anh/1 */
+   Địa chỉ: #mo-ta-anh  →  #mo-ta-anh/<số bài> */
 (() => {
   const ROOT = 'mo-ta-anh';
-  const IMG_V = '20261213';
+  const IMG_V = '20261214';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
   const say = (t, rate) => `<button class="icon-btn" data-say="${esc(t)}"${rate ? ` data-rate="${rate}"` : ''} aria-label="Nghe" title="Nghe">${SPK}</button>`;
@@ -84,7 +84,7 @@
     <div class="hp-grid">${sets().map(s => `
       <button class="hp-card" data-go="${ROOT}/${s.id}">
         <div class="strip">${[1, 2, 3].map(n => `<img src="${img(s, n)}" alt="" loading="lazy">`).join('')}</div>
-        <div class="in"><div class="num">BỘ ${esc(s.id)} · BÀI ${s.bai}</div><strong>${esc(s.title)} <span class="hz">${esc(s.hz)}</span></strong></div>
+        <div class="in"><div class="num">BÀI ${s.bai}</div><strong>${esc(s.title)} <span class="hz">${esc(s.hz)}</span></strong></div>
       </button>`).join('')}</div>`;
   }
 
@@ -112,7 +112,7 @@
     v.innerHTML = `
     <button class="btn" data-go="${ROOT}" style="margin-bottom:14px">← Tất cả bộ tranh</button>
     <section class="hp-sec">
-      <div class="eyebrow">Bộ ${esc(s.id)} · Phỏng theo 新HSK教程4 · Bài ${s.bai}</div>
+      <div class="eyebrow">${esc(s.title)} · Phỏng theo 新HSK教程4 · Bài ${s.bai}</div>
       <p class="hp-q" style="margin-top:6px">请根据下面三幅图片，讲一个完整的故事。</p>
       <div class="hp-pics">${[1, 2, 3].map(n => `<figure class="hp-pic"><img src="${img(s, n)}" alt="Tranh ${n}"><figcaption>${n}</figcaption></figure>`).join('')}</div>
       <div class="hp-timer"><span class="hp-clock">3:00</span>
@@ -130,7 +130,12 @@
         <button class="btn" data-hp="py">Ẩn/hiện pinyin</button></div>
       ${STEPS.map(([k, t, vi]) => `<div class="hp-part"><h3>${t} · ${vi}</h3>${s.story.filter(r => r[0] === k).map(r => `
         <div class="hp-line">${say(r[1])}<div class="zh">${esc(r[1])}</div><div class="py">${esc(r[2])}</div><div class="vi">${esc(r[3])}</div></div>`).join('')}</div>`).join('')}
-    </details></section>`;
+    </details></section>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px">${nav(s, -1, '← ')}${nav(s, 1, '', ' →')}</div>`;
+  }
+  function nav(s, d, pre = '', post = '') {
+    const l = sets(), o = l[l.indexOf(s) + d];
+    return o ? `<button class="btn" data-go="${ROOT}/${o.id}">${pre}Bài ${o.bai}: ${esc(o.title)}${post}</button>` : '<span></span>';
   }
 
   document.addEventListener('click', e => {

@@ -2,11 +2,11 @@
    Địa chỉ: #mo-ta-anh  →  #mo-ta-anh/<số bài> */
 (() => {
   const ROOT = 'mo-ta-anh';
-  const IMG_V = '20261214';
+  const IMG_V = '20261214b';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
   const say = (t, rate) => `<button class="icon-btn" data-say="${esc(t)}"${rate ? ` data-rate="${rate}"` : ''} aria-label="Nghe" title="Nghe">${SPK}</button>`;
-  const sets = () => window.HSKK_PIC_SETS || [];
+  const sets = () => (window.HSKK_PIC_SETS || []).slice().sort((a, b) => a.bai - b.bai);
   const STEPS = [
     ['bj','背景','Bối cảnh','Khi nào? Ở đâu? Ai? Tranh không vẽ, phải tự thêm.','那天 / 去年…… / 上个星期五……'],
     ['qy','起因','Nguyên nhân','Tranh 1: chuyện gì xảy ra? Gặp vấn đề gì?','没想到 / 突然 / 谁知道……'],
